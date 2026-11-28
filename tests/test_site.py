@@ -735,6 +735,20 @@ check('og:image" content="https://www.weintervisa.com/assets/share-en.png"' in h
 _png_size = lambda f: (int.from_bytes(f[16:20], "big"), int.from_bytes(f[20:24], "big"))  # PNG IHDR, no Pillow in CI
 check(all(_png_size((ROOT / "assets" / f).read_bytes()) == (1200, 630) for f in ("share-en.png", "share-th.png")), "share cards are 1200x630")
 
+# Apply now (owner 28 Nov 2026, APP02 via CMD-20261128-2355): the study application sits in the first screen of Home and the course pages
+for _f, _href in (("index.html", "/charter-application"), ("th/index.html", "/th/charter-application"),
+                  ("courses.html", "/charter-application"), ("th/courses.html", "/th/charter-application"),
+                  ("courses/nursing-pathways-australia.html", "/charter-application"), ("th/courses/nursing-pathways-australia.html", "/th/charter-application"),
+                  ("fast-track-courses.html", "/working-holiday/charter#enrol"), ("th/fast-track-courses.html", "/th/working-holiday/charter#enrol")):
+    _h = (SITE / _f).read_text()
+    _m = _h[_h.index("<main"):]
+    _hero = _m[:_m.index("</section>")]
+    check(re.search(r'<a class="btn[^"]*\bapply\b[^"]*" href="' + re.escape(_href) + '"', _hero) is not None and resolves(_href.split("#")[0]),
+          f"{_f}: Apply button in the hero → {_href}")
+    if "#" in _href:
+        check('id="' + _href.split("#")[1] + '"' in (SITE / (_href.split("#")[0].lstrip("/") + ".html")).read_text(), f"{_href} anchor exists")
+check(home.count('class="btn apply" href="/charter-application"') == 3, "home: Apply in the hero, under the 3 steps and in the last box")
+
 print("\n".join(notes + fails))
 print(f"\n{len(notes) - 1} passed, {len(fails)} failed")
 sys.exit(1 if fails else 0)

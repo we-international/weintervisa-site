@@ -137,7 +137,8 @@ def render(study_areas_html, schools_link="", th=False):
 <h1>{U["h1"]}</h1>
 <p class="lead">{U["lead"]}</p>
 <ul class="points"><li>{icon("book")}{U["points_total"].format(n=total)}</li><li>{icon("cap")}{U["points_levels"]}</li></ul>
-<p class="actions"><a class="btn" href="#interests">{U["find_btn"]}</a> <a class="btn ghost" href="#{slug("Degrees & Research")}">{U["degrees_btn"]}</a></p>
+<p class="actions"><a class="btn" href="#interests">{U["find_btn"]}</a> <a class="btn ghost apply" href="/th/charter-application">สมัครเรียนเลย</a></p>
+<p class="small"><a href="#{slug("Degrees & Research")}">{U["degrees_btn"]} →</a></p>
 </div></section>
 <section class="wrap" id="interests">
 <p class="kicker">{U["two_ways"]}</p>
@@ -165,7 +166,8 @@ def render(study_areas_html, schools_link="", th=False):
 <h1>Find a course. Picture your future.</h1>
 <p class="lead">Explore what you will learn, who each course suits and where it could take you. Start with your interests — we will help with the details.</p>
 <ul class="points"><li>{icon("book")}{total} courses to explore</li><li>{icon("cap")}Certificates to postgraduate study</li></ul>
-<p class="actions"><a class="btn" href="#interests">Find my course ↓</a> <a class="btn ghost" href="#{slug("Degrees & Research")}">Explore degrees</a></p>
+<p class="actions"><a class="btn" href="#interests">Find my course ↓</a> <a class="btn ghost apply" href="/charter-application">Apply now</a></p>
+<p class="small"><a href="#{slug("Degrees & Research")}">Explore degrees →</a></p>
 </div></section>
 <section class="wrap" id="interests">
 <p class="kicker">Two ways to start</p>

@@ -144,7 +144,8 @@ HOME_UI = {
                     'For visa advice we refer you to a <a href="/migration-support">registered migration agent</a>.'),
            "ctaH": "Not sure where to start?",
            "ctaP": "Tell us your visa and what you'd like to study. We reply with options and a written quote.",
-           "ctaB": "Talk to us", "contact": "/contact-us", "replies": "Our team replies in Thai or English."},
+           "ctaB": "Talk to us", "contact": "/contact-us", "replies": "Our team replies in Thai or English.",
+           "apply": "Apply now", "applyUrl": "/charter-application"},  # owner 28 Nov 2026 (APP02)
     "th": {"kicker": "เอเจนซีการศึกษาใน Sydney", "lead": "บอกเราว่าถือวีซ่าอะไร เราจะหาคอร์สที่เหมาะให้",
            "more": "ดูต่อ →", "howH": "ขั้นตอน", "howP": "3 ขั้นตอน ปรึกษาเรื่องคอร์สไม่มีค่าใช้จ่าย",
            "hereH": "อยู่ออสเตรเลียแล้ว หรือใกล้จะมา?", "hereP": "ประกันสุขภาพ ที่พัก และเรื่องที่ช่วยให้ชีวิตง่ายขึ้น",
@@ -156,7 +157,8 @@ HOME_UI = {
                     'คำแนะนำเรื่องวีซ่า เราจะแนะนำ <a href="/th/migration-support">registered migration agent</a> ให้'),
            "ctaH": "ไม่รู้จะเริ่มตรงไหน?",
            "ctaP": "บอกเราว่าถือวีซ่าอะไรและอยากเรียนอะไร เราตอบกลับพร้อมตัวเลือกและใบเสนอราคาเป็นลายลักษณ์อักษร",
-           "ctaB": "คุยกับเรา", "contact": "/th/contact-us", "replies": "ทีมงานตอบเป็นภาษาไทยหรืออังกฤษ"},
+           "ctaB": "คุยกับเรา", "contact": "/th/contact-us", "replies": "ทีมงานตอบเป็นภาษาไทยหรืออังกฤษ",
+           "apply": "สมัครเรียนเลย", "applyUrl": "/th/charter-application"},
 }
 
 
@@ -172,6 +174,7 @@ def home(lang="en"):
 <p class="kicker">{e(L["kicker"])}</p>
 <h1>{e(h["heading"])}</h1>
 <p class="lead">{e(L["lead"])}</p>
+<p class="actions"><a class="btn apply" href="{L["applyUrl"]}">{e(L["apply"])} →</a> <a class="btn ghost" href="{L["contact"]}">{e(L["ctaB"])}</a></p>
 <ul class="doors">{doors}</ul>
 <ul class="trust">{trust}</ul>
 </div></section>
@@ -179,14 +182,14 @@ def home(lang="en"):
 <h2>{e(L["howH"])}</h2>
 <p>{e(L["howP"])}</p>
 <ol class="flow flow3">{steps}</ol>
-<p class="actions"><a class="btn" href="{L["contact"]}">{e(L["ctaB"])}</a></p>
+<p class="actions"><a class="btn apply" href="{L["applyUrl"]}">{e(L["apply"])} →</a> <a class="btn ghost" href="{L["contact"]}">{e(L["ctaB"])}</a></p>
 </section>
 <section class="wrap">
 <h2>{e(L["hereH"])}</h2>
 <p>{e(L["hereP"])}</p>
 <ul class="pick">{pick}</ul>
 <p class="note-box">{L["visa"]}</p>
-<div class="cta"><h2>{e(L["ctaH"])}</h2><p>{e(L["ctaP"])}</p><a class="btn" href="{L["contact"]}">{e(L["ctaB"])}</a>{replies}</div>
+<div class="cta"><h2>{e(L["ctaH"])}</h2><p>{e(L["ctaP"])}</p><a class="btn apply" href="{L["applyUrl"]}">{e(L["apply"])} →</a> <a class="btn ghost" href="{L["contact"]}">{e(L["ctaB"])}</a>{replies}</div>
 </section>"""
 
 
