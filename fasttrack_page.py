@@ -38,6 +38,7 @@ UI_EN = {
     "readyH": "Let's plan your course together", "tryFinder": "Try the course finder",
     "qeac": "QEAC-certified counsellor (PIER), QEAC No. 11964 · Based in Sydney, Australia",
     "mayaN": "Maya:", "kenjiN": "Kenji:", "contact": "/contact-us",
+    "apply": "Apply now", "applyUrl": "/working-holiday/charter#enrol",  # owner 28 Nov 2026 (APP02)
     "inNews": "care worker visa news", "leadsS": "Why these jobs are in demand (2 official sources)",
     "en": "",  # Thai copy: ' lang="en"' on English course titles
 }
@@ -74,7 +75,8 @@ def render(d=None):
 <h1>{e(d["h1"])}</h1>
 <p class="lead">{e(d["lead"])}</p>
 <ul class="points ft-points">{points}</ul>
-<p class="actions"><a class="btn" href="#finder">{e(L["find"])} →</a> <a class="btn ghost" href="#video">{e(L["watch"])}</a></p>
+<p class="actions"><a class="btn" href="#finder">{e(L["find"])} →</a> <a class="btn ghost apply" href="{L["applyUrl"]}">{e(L["apply"])}</a></p>
+<p class="small"><a href="#video">{e(L["watch"])} →</a></p>
 </div><div class="hero-side">{img(d["heroImage"], "hero-img", lazy=False, w=1200, h=750)}
 <p class="bubble wide-only"><strong>{e(L["mayaN"])}</strong> {e(d["maya"])}</p>
 <p class="bubble alt wide-only"><strong>{e(L["kenjiN"])}</strong> {e(d["kenji"])}</p>
@@ -133,7 +135,8 @@ def render(d=None):
 <section class="wrap ready">{img(d["readyImage"], "ready-img wide-only", w=900, h=563)}<div>
 <h2>{e(L["readyH"])}</h2>
 <p>{e(d["ready"])}</p>
-<p class="actions"><a class="btn" href="{c_}">{e(L["getPlan"])}</a> <a class="btn ghost" href="#finder">{e(L["tryFinder"])}</a></p>
+<p class="actions"><a class="btn apply" href="{L["applyUrl"]}">{e(L["apply"])} →</a> <a class="btn ghost" href="{c_}">{e(L["getPlan"])}</a></p>
+<p class="small"><a href="#finder">{e(L["tryFinder"])} →</a></p>
 <p class="small">{e(L["qeac"])} · <a href="mailto:info@weintervisa.com">info@weintervisa.com</a></p>
 <p class="small">{e(d["disclaimer"])}</p>
 </div></section>

@@ -36,6 +36,7 @@ UI_EN = {
     "feesAll": "Fees and next dates: pick your course in the email list below", "notesS": "Sources and page notes",
     "ctaP": "Not sure where to start? Tell us your stage and we check the options with you.", "ctaSend": "Send a message",
     "contact": "/contact-us", "courses": "/courses",
+    "apply": "Apply now", "applyUrl": "/charter-application",  # owner 28 Nov 2026 (APP02)
 }
 
 
@@ -69,7 +70,8 @@ def render(d=None):
 <p class="kicker">{e(d["kicker"])}</p>
 <h1>{e(d["h1"])}</h1>
 <p class="lead">{e(d["lead"])}</p>
-<p class="actions"><a class="btn" href="#start">{e(L["findStart"])} ↓</a> <a class="btn ghost" href="#enquire">{e(L["askCourses"])}</a></p>
+<p class="actions"><a class="btn" href="#start">{e(L["findStart"])} ↓</a> <a class="btn ghost apply" href="{L["applyUrl"]}">{e(L["apply"])}</a></p>
+<p class="small"><a href="#enquire">{e(L["askCourses"])} →</a></p>
 </div><div class="hero-side">{hero}{f'<p class="small">{e(d["heroNote"])}</p>' if hero else ""}</div></div></section>
 <section class="wrap" id="start">
 <p class="kicker">{e(L["startK"])}</p>
@@ -116,5 +118,5 @@ def render(d=None):
 <p class="small">{e(d["reviewed"])}</p>
 <p class="small">{e(d["disclaimer"])}</p></details>
 <div class="cta"><p>{e(L["ctaP"])}</p>
-<a class="btn" href="{L["contact"]}">{e(L["ctaSend"])}</a> <a class="btn ghost" href="{L["courses"]}">{e(L["crumb"])}</a></div>
+<a class="btn apply" href="{L["applyUrl"]}">{e(L["apply"])} →</a> <a class="btn ghost" href="{L["contact"]}">{e(L["ctaSend"])}</a></div>
 </section>"""
