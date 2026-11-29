@@ -21,6 +21,7 @@ jobs:
           python-version: "3.12"
       - run: pip install markdown==3.7 pillow==11.0.0
       - run: python3 tools/fetch_images.py
+      - run: python3 tools/optimize_images.py   # WebP copy + sizes.json for every new image (test_site checks it)
       - name: No Wix image links left
         run: |
           if grep -rl "static.wixstatic.com" content/posts; then echo "::error::Wix image links left"; exit 1; fi

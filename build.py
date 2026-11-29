@@ -330,6 +330,53 @@ def apply_base_path():
     print(f"preview base path {base} applied")
 
 
+def optimize_img_tags():
+    """Lighter pages on a phone (skill website-readability, 'image weight'):
+    - <img src=".../assets/img/X.jpg|png"> → X.webp when tools/optimize_images.py made one
+      (about 60% smaller; og:image meta keeps the JPG for chat apps).
+    - width/height from assets/img/sizes.json when the tag has none, so text does not jump
+      when the picture arrives (CLS).
+    - decoding="async" on every local image; the post cover (first thing on screen) gets
+      fetchpriority="high". loading= stays as each page set it."""
+    import json
+    img_dir = ROOT / "assets" / "img"
+    try:
+        sizes = json.loads((img_dir / "sizes.json").read_text())
+    except FileNotFoundError:
+        sizes = {}
+    tag = re.compile(r"<img\b[^>]*>")
+    src_re = re.compile(r'\ssrc="(/assets/img/([^"/?#]+))"')
+
+    def fix(m):
+        t = m.group(0)
+        s = src_re.search(t)
+        if not s:
+            return t
+        name = s.group(2)
+        stem, dot, ext = name.rpartition(".")
+        if ext.lower() in ("jpg", "jpeg", "png") and (img_dir / f"{stem}.webp").exists():
+            name = f"{stem}.webp"
+            t = t.replace(s.group(0), f' src="/assets/img/{name}"', 1)
+        if "width=" not in t and "height=" not in t and name in sizes:
+            w, h = sizes[name]
+            t = t[:-1].rstrip("/ ") + f' width="{w}" height="{h}">'
+        if "decoding=" not in t:
+            t = t[:-1].rstrip("/ ") + ' decoding="async">'
+        if 'class="cover"' in t and "fetchpriority=" not in t:
+            t = t[:-1] + ' fetchpriority="high">'
+        return t
+
+    n = 0
+    for f in OUT.rglob("*.html"):
+        t = f.read_text()
+        t2 = tag.sub(fix, t)
+        if t2 != t:
+            f.write_text(t2)
+            n += 1
+    print(f"images tuned on {n} pages")
+
+
 if __name__ == "__main__":
     build()
+    optimize_img_tags()
     apply_base_path()
