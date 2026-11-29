@@ -22,6 +22,17 @@ NOTE = ("<p class=\"note-box\"><strong>About these details.</strong> They come f
         "Visa questions go to a registered migration agent.</p>")
 
 
+# Course code → its comparison page (compare_page.SPECS; a test keeps the two in step). Kept here because
+# compare_page imports this module, so this module cannot import compare_page while PAGES are built.
+COMPARE = {"CHC33021": "aged-care-certificate-iii", "CHC30121": "childcare-certificate-iii",
+           "CHC43015": "ageing-support-certificate-iv", "BSB50420": "leadership-management-diploma"}
+
+
+def compare_link(c, pre="", label="Compare schools →"):
+    slug = COMPARE.get(c["code"])
+    return f'<a class="cmp-link" href="{pre}/courses/{slug}">{label}</a>' if slug else ""
+
+
 def money(n):
     return f"A${n:,}"
 
@@ -44,7 +55,7 @@ def fee_table(s):
     cols = s["fee_columns"]
     head = "".join(f'<th scope="col">{e(c)}</th>' for c in cols)
     body = "".join(
-        f'<tr><th scope="row">{e(c["name"])}<span>{e(c["code"])}{" · CRICOS " + e(c["cricos"]) if c.get("cricos") else ""}</span></th>'
+        f'<tr><th scope="row">{e(c["name"])}<span>{e(c["code"])}{" · CRICOS " + e(c["cricos"]) if c.get("cricos") else ""}</span>{compare_link(c)}</th>'
         f'<td data-col="Length">{c["weeks"]} weeks</td>'
         + "".join(f'<td data-col="{e(col)}">{money(c["fees"][col]) if c["fees"].get(col) else "Ask us"}</td>' for col in cols) + "</tr>"
         for c in s["courses"])
