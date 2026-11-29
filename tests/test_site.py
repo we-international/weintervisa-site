@@ -786,6 +786,35 @@ for _sl in ("alana-kaye-college", "frontier-education"):
     check(all(f'class="cmp-link" href="/courses/{v}"' in _sp and f'class="cmp-link" href="/th/courses/{v}"' in _spt for v in _want)
           and _sp.count('class="cmp-link"') == len(_want), f"/schools/{_sl} (EN + TH): {len(_want)} courses link their comparison page")
 
+# Image weight (29 Nov 2026): phone visitors get WebP, every local <img> has a size, posts load light
+_IMG = ROOT / "assets" / "img"
+_sizes = json.loads((_IMG / "sizes.json").read_text())
+_raster = [f.name for f in _IMG.iterdir() if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")]
+check(sorted(_raster) == sorted(_sizes), f"assets/img/sizes.json lists all {len(_raster)} images (run tools/optimize_images.py after adding one)")
+check(all(f.with_suffix(".webp").exists() for f in _IMG.iterdir() if f.suffix.lower() in (".jpg", ".jpeg", ".png")),
+      "every JPG/PNG in assets/img has a WebP copy (tools/optimize_images.py)")
+_imgtags, _heavy = [], []
+for _p in SITE.rglob("*.html"):
+    _h = _p.read_text()
+    _tags = re.findall(r'<img\b[^>]*src="(?:/weintervisa-site)?/assets/img/[^"]+"[^>]*>', _h)
+    _imgtags += [(_p.relative_to(SITE).as_posix(), t) for t in _tags]
+    # phone weight: a lazy image inside .wide-only is display:none on a phone, so it is never fetched there
+    _phone = {re.search(r'/assets/img/([^"]+)"', t).group(1) for t in _tags if not ("wide-only" in t and 'loading="lazy"' in t)}
+    _kb = sum((_IMG / n).stat().st_size for n in _phone) // 1024
+    if _kb > 450:
+        _heavy.append(f"{_p.relative_to(SITE).as_posix()} {_kb} KB")
+_jpg = [p for p, t in _imgtags if re.search(r'src="[^"]+\.(jpe?g|png)"', t)]
+check(not _jpg, f"no <img> loads a JPG/PNG when a WebP exists ({len(_jpg)} found: {_jpg[:3]})")
+_nosize = [p for p, t in _imgtags if not ("width=" in t and "height=" in t)]
+check(not _nosize, f"every local <img> has width + height, so the page does not jump ({len(_nosize)} without: {_nosize[:3]})")
+check(all("decoding=" in t for _, t in _imgtags), "every local <img> decodes async")
+check(not _heavy, f"no page loads more than 450 KB of pictures on a phone ({_heavy[:3]})")
+_post = (SITE / "post/dandenong-ranges-day-trip-from-melbourne-by-train.html").read_text()
+check('class="cover"' in _post and 'fetchpriority="high"' in _post and '.webp"' in _post.split('class="cover"')[1].split(">")[0],
+      "post cover: WebP + fetchpriority=high (first picture on screen)")
+check(re.search(r'<meta property="og:image" content="[^"]+\.jpe?g"', _post) is not None,
+      "link previews keep the JPG (some chat apps do not read WebP)")
+
 print("\n".join(notes + fails))
 print(f"\n{len(notes) - 1} passed, {len(fails)} failed")
 sys.exit(1 if fails else 0)
