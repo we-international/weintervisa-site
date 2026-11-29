@@ -185,6 +185,7 @@ nav.chips { margin: 16px 0 24px; }
 .fees td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fees tbody th { font-weight: 600; }
 .fees tbody th span { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.fees tbody th .cmp-link { display: inline-block; margin-top: 2px; font-size: 13px; font-weight: 400; min-height: 24px; }
 @media (max-width: 480px) { .fees table, .fees caption, .fees tbody, .fees tr { display: block; } .fees thead { display: none; }
   .fees tr { padding: 8px 12px; border-top: 1px solid var(--line); } .fees tbody th, .fees td { display: block; border: 0; padding: 2px 0; white-space: normal; }
   .fees td:nth-of-type(n+2)::before { content: attr(data-col) ": "; color: var(--muted); } }

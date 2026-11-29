@@ -749,6 +749,43 @@ for _f, _href in (("index.html", "/charter-application"), ("th/index.html", "/th
         check('id="' + _href.split("#")[1] + '"' in (SITE / (_href.split("#")[0].lstrip("/") + ".html")).read_text(), f"{_href} anchor exists")
 check(home.count('class="btn apply" href="/charter-application"') == 3, "home: Apply in the hero, under the 3 steps and in the last box")
 
+# 18. 29 Nov 2026 (WEI-SCHOOL-BACKLOG-1120 item 4): Cert IV Ageing Support + Leadership Diploma, both approved schools
+import schools as _sc18
+for _slug, _code, _lv, _fld, _fld_t in (("ageing-support-certificate-iv", "CHC43015", "Certificate IV", "Aged care / individual support", "งานดูแลผู้สูงอายุ / Individual support"),
+                                       ("leadership-management-diploma", "BSB50420", "Diploma", "Business / other", "ธุรกิจ / สาขาอื่น")):
+    _e = (SITE / f"courses/{_slug}.html").read_text()
+    _t = (SITE / f"th/courses/{_slug}.html").read_text()
+    _r = _e.split("<tbody>")[1].split("</tbody>")[0]
+    _rt = _t.split("<tbody>")[1].split("</tbody>")[0]
+    _cs = [(sl, next(c for c in _sch[sl]["courses"] if c["code"] == _code)) for sl in ("alana-kaye-college", "frontier-education")]
+    _amts = [f"A${v:,}" for _, c in _cs for v in c["fees"].values()]
+    _short = min(_cs, key=lambda x: (x[1]["weeks"], min(x[1]["fees"].values())))[0]
+    check(_r.count("<tr>") == 2 and _rt.count("<tr>") == 2 and "KCA" not in _r and "Charter" not in _r
+          and _r.index(_sch[_short]["name"]) == min(_r.index(_sch[sl]["name"]) for sl, _ in _cs),
+          f"/courses/{_slug}: the 2 approved schools that sent {_code}, shortest (then cheapest) first")
+    check(all(a in _r and a in _rt for a in _amts) and all(c["cricos"] in _r for _, c in _cs),
+          f"/courses/{_slug} (EN + TH): every A$ and CRICOS code matches content/schools.json")
+    check("Applying from overseas" not in _rt and "สมัครจากต่างประเทศ" in _rt and "อยู่ออสเตรเลียแล้ว" in _rt,
+          f"/th/courses/{_slug}: both fee column names are Thai")
+    check(f"<option selected>{_fld}</option>" in _e and f"<option selected>{_lv}</option>" in _e and "<option selected>Certificate III</option>" not in _e
+          and f"<option selected>{_fld_t}</option>" in _t and f"<option selected>{_lv}</option>" in _t
+          and _e.count('data-lead-form="application"') == 1 and 'value="Not sure yet" selected' in _e,
+          f"/courses/{_slug}: application form set to {_fld} + {_lv} + School choice")
+    check("or with a registered migration agent" in _e and "หรือกับ registered migration agent" in _t
+          and not re.search(r"commission|guarantee|guaranteed|get a job|permanent residency|\bPR\b|countdown|% off", re.sub(r"<[^>]+>", " ", _e), re.I),
+          f"/courses/{_slug}: visa check line, no commission / job / PR / countdown")
+    check('href="/schools"' in _e and 'href="/th/schools"' in _t and 'href="/courses/aged-care-certificate-iii"' in _e
+          and f'href="/courses/{_slug}"' in (SITE / "courses/aged-care-certificate-iii.html").read_text(),
+          f"/courses/{_slug}: back to schools, links the other comparisons and is linked from them")
+# school pages link each course that has a comparison; schools.COMPARE matches compare_page.SPECS
+_spec_codes = {c: s["slug"] for s in _cmp0.SPECS for c in s["codes"] if any(c in [x["code"] for x in sc["courses"]] for sc in _sc18.ALL)}
+check(_sc18.COMPARE == _spec_codes, f"schools.COMPARE = compare pages that list an approved school's course ({sorted(_spec_codes)})")
+for _sl in ("alana-kaye-college", "frontier-education"):
+    _sp, _spt = (SITE / f"schools/{_sl}.html").read_text(), (SITE / f"th/schools/{_sl}.html").read_text()
+    _want = [v for c, v in _sc18.COMPARE.items() if any(x["code"] == c for x in _sch[_sl]["courses"])]
+    check(all(f'class="cmp-link" href="/courses/{v}"' in _sp and f'class="cmp-link" href="/th/courses/{v}"' in _spt for v in _want)
+          and _sp.count('class="cmp-link"') == len(_want), f"/schools/{_sl} (EN + TH): {len(_want)} courses link their comparison page")
+
 print("\n".join(notes + fails))
 print(f"\n{len(notes) - 1} passed, {len(fails)} failed")
 sys.exit(1 if fails else 0)

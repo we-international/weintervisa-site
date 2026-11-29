@@ -251,7 +251,108 @@ HOSP = {
         "back": "← คอร์สจบไว", "link": "เทียบคอร์สผู้ช่วยโรงพยาบาล (HLT33115): เริ่มได้ 2 แบบ →",
     },
 }
-SPECS = [AGED, CHILD, HOSP]
+# 29 Nov 2026 (WEI-SCHOOL-BACKLOG-1120 item 4 + policy-wei-enrolment-focus items 1, 7): two more courses that both
+# owner-approved schools sent us. CRICOS courses only (no Working Holiday program teaches them), same code at both.
+CERT4_AGE = {
+    "slug": "ageing-support-certificate-iv", "back_to": "schools", "codes": ["CHC43015"], "whv": [], "level": "Certificate IV",
+    "caption": "CHC43015 Certificate IV in Ageing Support",
+    "en": {
+        "pre": "", "kicker": "Aged care, the next step",
+        "h1": "Certificate IV in Ageing Support: compare 2 schools",
+        "lead": ("CHC43015 is the next step after the aged care Certificate III. "
+                 "Two schools we work with sent us their dates and fees. Here they are side by side, shortest first."),
+        "title": "Ageing Support Cert IV: compare 2 schools | We International",
+        "desc": "CHC43015 Certificate IV in Ageing Support in Australia: length, campuses and fees from 2 schools side by side. Enrol with We International.",
+        "btn": AGED["en"]["btn"], "th": AGED["en"]["th"], "whv": AGED["en"]["whv"],
+        "cricos": AGED["en"]["cricos"], "weeks": "{w} weeks", "two_fees": AGED["en"]["two_fees"], "more": "Details →",
+        "codes_note": "Both schools list the same course code, CHC43015. The length is not the same, so check the weeks.",
+        "why_h": "What the course is",
+        "why": ["You learn to plan and give care for older people at home, in the community or in a care home.",
+                "It adds more responsibility in a care team than the Certificate III.",
+                "It is a nationally recognised Certificate IV, the same course code at both schools."],
+        "fit_h": AGED["en"]["fit_h"],
+        "fit": ("Both are CRICOS courses for international students. If you are in Australia on another visa, "
+                "check what your visa lets you study before you choose."),
+        "check": AGED["en"]["check"], "src": AGED["en"]["src"], "offers": AGED["en"]["offers"],
+        "form_h": AGED["en"]["form_h"], "form_p": AGED["en"]["form_p"],
+        "school_l": AGED["en"]["school_l"], "unsure": AGED["en"]["unsure"],
+        "field_opt": AGED["en"]["field_opt"], "qeac": AGED["en"]["qeac"],
+        "back": "← All schools", "link": "Compare the Certificate IV in Ageing Support (CHC43015) at 2 schools →",
+    },
+    "th": {
+        "pre": "/th", "kicker": "ดูแลผู้สูงอายุ ขั้นต่อไป",
+        "h1": "Certificate IV in Ageing Support: เทียบ 2 โรงเรียน",
+        "lead": ("CHC43015 คือขั้นต่อจาก Certificate III ด้านดูแลผู้สูงอายุ "
+                 "2 โรงเรียนที่ทำงานกับเราส่งวันเรียนและค่าเรียนมาให้ เราเรียงให้ดูเทียบกัน คอร์สสั้นสุดอยู่บนสุด"),
+        "title": "เทียบ Cert IV ดูแลผู้สูงอายุ 2 โรงเรียน | We International",
+        "desc": "คอร์ส CHC43015 Certificate IV in Ageing Support ในออสเตรเลีย: ระยะเวลา วิทยาเขต และค่าเรียนจาก 2 โรงเรียน เทียบกันในหน้าเดียว สมัครกับ We International",
+        "btn": AGED["th"]["btn"], "th": AGED["th"]["th"], "whv": AGED["th"]["whv"],
+        "cricos": AGED["th"]["cricos"], "weeks": "{w} สัปดาห์", "two_fees": AGED["th"]["two_fees"], "more": "ดูรายละเอียด →",
+        "codes_note": "ทั้ง 2 โรงเรียนใช้รหัสคอร์สเดียวกันคือ CHC43015 แต่ระยะเวลาไม่เท่ากัน ดูจำนวนสัปดาห์ก่อนเลือก",
+        "why_h": "คอร์สนี้เรียนอะไร",
+        "why": ["เรียนวิธีวางแผนและดูแลผู้สูงอายุ ทั้งที่บ้าน ในชุมชน และในบ้านพักผู้สูงอายุ",
+                "รับผิดชอบในทีมดูแลมากขึ้นกว่า Certificate III",
+                "เป็น Certificate IV ที่รับรองทั่วประเทศ รหัสคอร์สเดียวกันทั้ง 2 โรงเรียน"],
+        "fit_h": AGED["th"]["fit_h"],
+        "fit": ("ทั้ง 2 คอร์สเป็นคอร์ส CRICOS สำหรับนักเรียนต่างชาติ ถ้าคุณอยู่ออสเตรเลียด้วยวีซ่าประเภทอื่น "
+                "เช็กก่อนว่าวีซ่าของคุณเรียนคอร์สนี้ได้ไหม"),
+        "check": AGED["th"]["check"], "src": AGED["th"]["src"], "offers": AGED["th"]["offers"],
+        "form_h": AGED["th"]["form_h"], "form_p": AGED["th"]["form_p"],
+        "school_l": AGED["th"]["school_l"], "unsure": AGED["th"]["unsure"],
+        "field_opt": AGED["th"]["field_opt"], "cols": AGED["th"]["cols"], "qeac": AGED["th"]["qeac"],
+        "back": "← สถาบันทั้งหมด", "link": "เทียบคอร์สดูแลผู้สูงอายุขั้นต่อไป Cert IV (CHC43015) 2 โรงเรียน →",
+    },
+}
+
+LEAD = {
+    "slug": "leadership-management-diploma", "back_to": "schools", "codes": ["BSB50420"], "whv": [], "level": "Diploma",
+    "caption": "BSB50420 Diploma of Leadership and Management",
+    "en": {
+        "pre": "", "kicker": "Business and management",
+        "h1": "Diploma of Leadership and Management: compare 2 schools",
+        "lead": ("BSB50420 is a business course about leading a team at work. "
+                 "Two schools we work with sent us their dates and fees. Here they are side by side."),
+        "title": "Leadership Diploma: compare 2 schools | We International",
+        "desc": "BSB50420 Diploma of Leadership and Management in Australia: length, campuses and fees from 2 schools side by side. Enrol with We International.",
+        "btn": AGED["en"]["btn"], "th": AGED["en"]["th"], "whv": AGED["en"]["whv"],
+        "cricos": AGED["en"]["cricos"], "weeks": "{w} weeks", "two_fees": AGED["en"]["two_fees"], "more": "Details →",
+        "codes_note": "Both schools list the same course code, BSB50420, and the same length (52 weeks).",
+        "why_h": "What the course is",
+        "why": ["You learn to lead a team, plan work and look after people and results at work.",
+                "It suits people who already work, or want to move into a team leader role.",
+                "It is a nationally recognised Diploma, the same course code at both schools."],
+        "fit_h": AGED["en"]["fit_h"],
+        "fit": CERT4_AGE["en"]["fit"],
+        "check": AGED["en"]["check"], "src": AGED["en"]["src"], "offers": AGED["en"]["offers"],
+        "form_h": AGED["en"]["form_h"], "form_p": AGED["en"]["form_p"],
+        "school_l": AGED["en"]["school_l"], "unsure": AGED["en"]["unsure"],
+        "field_opt": "<option>Business / other</option>", "qeac": AGED["en"]["qeac"],
+        "back": "← All schools", "link": "Compare the Diploma of Leadership and Management (BSB50420) at 2 schools →",
+    },
+    "th": {
+        "pre": "/th", "kicker": "ธุรกิจและการบริหาร",
+        "h1": "Diploma of Leadership and Management: เทียบ 2 โรงเรียน",
+        "lead": ("BSB50420 คือคอร์สธุรกิจเรื่องการเป็นหัวหน้าทีมในที่ทำงาน "
+                 "2 โรงเรียนที่ทำงานกับเราส่งวันเรียนและค่าเรียนมาให้ เราเรียงให้ดูเทียบกัน"),
+        "title": "เทียบคอร์สบริหารทีม 2 โรงเรียน | We International",
+        "desc": "คอร์ส BSB50420 Diploma of Leadership and Management ในออสเตรเลีย: ระยะเวลา วิทยาเขต และค่าเรียนจาก 2 โรงเรียน เทียบกันในหน้าเดียว สมัครกับ We International",
+        "btn": AGED["th"]["btn"], "th": AGED["th"]["th"], "whv": AGED["th"]["whv"],
+        "cricos": AGED["th"]["cricos"], "weeks": "{w} สัปดาห์", "two_fees": AGED["th"]["two_fees"], "more": "ดูรายละเอียด →",
+        "codes_note": "ทั้ง 2 โรงเรียนใช้รหัสคอร์สเดียวกันคือ BSB50420 และเรียนนานเท่ากัน (52 สัปดาห์)",
+        "why_h": "คอร์สนี้เรียนอะไร",
+        "why": ["เรียนวิธีนำทีม วางแผนงาน และดูแลคนกับผลงานในที่ทำงาน",
+                "เหมาะกับคนที่ทำงานอยู่แล้ว หรืออยากขยับเป็นหัวหน้าทีม",
+                "เป็น Diploma ที่รับรองทั่วประเทศ รหัสคอร์สเดียวกันทั้ง 2 โรงเรียน"],
+        "fit_h": AGED["th"]["fit_h"],
+        "fit": CERT4_AGE["th"]["fit"],
+        "check": AGED["th"]["check"], "src": AGED["th"]["src"], "offers": AGED["th"]["offers"],
+        "form_h": AGED["th"]["form_h"], "form_p": AGED["th"]["form_p"],
+        "school_l": AGED["th"]["school_l"], "unsure": AGED["th"]["unsure"],
+        "field_opt": "<option>ธุรกิจ / สาขาอื่น</option>", "cols": AGED["th"]["cols"], "qeac": AGED["th"]["qeac"],
+        "back": "← สถาบันทั้งหมด", "link": "เทียบคอร์สบริหารและการเป็นหัวหน้าทีม Diploma (BSB50420) 2 โรงเรียน →",
+    },
+}
+SPECS = [AGED, CHILD, HOSP, CERT4_AGE, LEAD]
 TH_MONTHS = {"January": "ม.ค.", "February": "ก.พ.", "March": "มี.ค.", "April": "เม.ย.", "May": "พ.ค.", "June": "มิ.ย.",
              "July": "ก.ค.", "August": "ส.ค.", "September": "ก.ย.", "October": "ต.ค.", "November": "พ.ย.", "December": "ธ.ค."}
 
@@ -324,7 +425,7 @@ def rows(spec, lang):
         who = t["cricos"].format(c=c.get("cricos", ""), k=c["code"])
         rest.append({"name": s["name"], "who": who,
                      "len": t["weeks"].format(w=c["weeks"]), "where": " · ".join(s["campuses"]),
-                     "fee": t["two_fees"].format(a=t.get("cols", {}).get(a, a), x=money(c["fees"][a]), b=b, y=money(c["fees"][b])),
+                     "fee": t["two_fees"].format(a=t.get("cols", {}).get(a, a), x=money(c["fees"][a]), b=t.get("cols", {}).get(b, b), y=money(c["fees"][b])),
                      "href": f'{t["pre"]}/schools/{s["slug"]}', "weeks": c["weeks"],
                      "low": min(c["fees"].values())})
     out += sorted(rest, key=lambda r: (r["weeks"], r["low"]))
@@ -352,7 +453,8 @@ def form(spec, lang, apply_form):
               f'  <select id="a-school" name="school" data-summary="School">{opts}'
               f'<option value="Not sure yet" selected>{t["unsure"]}</option></select></div>\n')
     f = apply_form.replace(t["field_opt"], t["field_opt"].replace("<option>", "<option selected>"), 1)
-    f = f.replace("<option>Certificate III</option>", "<option selected>Certificate III</option>", 1)
+    lv = spec.get("level", "Certificate III")
+    f = f.replace(f"<option>{lv}</option>", f"<option selected>{lv}</option>", 1)
     anchor = '<div class="row2">'
     assert t["field_opt"] in apply_form and anchor in f, "application form changed: update compare_page.form"
     return f.replace(anchor, school + anchor, 1)
@@ -377,7 +479,7 @@ def body(spec, lang, apply_form, visa_note):
     codes = f'<p class="small">{e(t["codes_note"])}</p>' if "codes_note" in t else ""
     others = "".join(f'<p><a href="{t["pre"]}/courses/{o["slug"]}">{o[lang]["link"]}</a></p>' for o in SPECS if o is not spec)
     return f"""<section class="wrap narrow">
-<p class="small"><a href="{t["pre"]}/fast-track-courses">{t["back"]}</a></p>
+<p class="small"><a href="{t["pre"]}/{spec.get("back_to", "fast-track-courses")}">{t["back"]}</a></p>
 <p class="kicker">{t["kicker"]}</p>
 <h1>{e(t["h1"])}</h1>
 <p class="lead">{e(t["lead"])}</p>

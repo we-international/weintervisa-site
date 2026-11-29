@@ -197,7 +197,7 @@ def fee_table(s):
     cols = s["fee_columns"]
     head = "".join(f'<th scope="col" lang="en">{e(c)}</th>' for c in cols)
     body = "".join(
-        f'<tr><th scope="row" lang="en">{e(c["name"])}<span>{e(c["code"])}{" · CRICOS " + e(c["cricos"]) if c.get("cricos") else ""}</span></th>'
+        f'<tr><th scope="row" lang="en">{e(c["name"])}<span>{e(c["code"])}{" · CRICOS " + e(c["cricos"]) if c.get("cricos") else ""}</span>{schools.compare_link(c, "/th", '<span lang="th">เทียบโรงเรียน →</span>')}</th>'
         f'<td data-col="ระยะเวลา">{c["weeks"]} สัปดาห์</td>'
         + "".join(f'<td data-col="{e(col)}">{schools.money(c["fees"][col]) if c["fees"].get(col) else "ถามเรา"}</td>' for col in cols) + "</tr>"
         for c in s["courses"])
