@@ -51,9 +51,10 @@ VISA_NOTE_TH = """<p class="note-box"><strong>มีคำถามเรื่�
 
 def home(posts, fmt_date):
     """Thai home: the same layout as the English home (rebuilt from live Wix), from content/th/home.json (22 Nov 2026)."""
-    # Style A "four doors" (owner 25 Nov 2026), same layout as the English home; the long v2 home
-    # (home_page.render with content/th/home.json) is kept in the repo, its content lives on the door pages.
-    return group_pages.home("th")
+    # Owner 3 Dec 2026: version 1 = the live Wix design → the long home again; style A kept for later (group_pages.home).
+    import home_page
+    th = json.loads((ROOT / "content/th/home.json").read_text())
+    return home_page.render(posts, fmt_date, th, group_label=lambda g: GROUP_TH.get(g, g))
 
 
 CONSENT_TH = """<div class="field check">

@@ -72,7 +72,7 @@ check(not re.search(r">Games<", (SITE / "index.html").read_text()), "no Games it
 # 6. Legal footer: not a migration agent; QEAC number only
 home = (SITE / "index.html").read_text()
 check("not a migration agent" in home and "registered migration agent" in home, "footer says we are not a migration agent")
-check(re.search(r"QEAC \d+</p>", home) is not None, "QEAC shows the number only")
+check(re.search(r">QEAC No\. \d+</a></p>", home) is not None, "QEAC shows the number only (as on Wix: 'QEAC No. 11964', linked to PIER)")
 
 # 7. Feed + sitemap
 feed = (SITE / "blog-feed.xml").read_text()
@@ -116,30 +116,42 @@ check("Sydney" in pv and "cookies" in pv and "AI" in pv, "privacy notice covers 
 check("Draft for owner review" not in pv and "Last updated:" in pv, "privacy notice is the approved version (no draft label, has a date)")
 # 10. Home page — content/home.json (live Wix home, 21 Nov 2026); every study-area group links to its section on /courses
 hd = json.loads((ROOT / "content/home.json").read_text())
-check(hd["heading"] in html_unescape(home) and home.count("<h1>") == 1, "home uses its heading as the one h1")
+check(hd["heading"] in html_unescape(re.sub(r"</?span[^>]*>", "", home)) and home.count("<h1>") == 1 and '<span class="hl">' in home.split("<h1>")[1].split("</h1>")[0],
+      "home uses its heading as the one h1 (last part in red, as on Wix)")
 check(f'<title>{hd["seoTitle"]}</title>' in html_unescape(home) and hd["seoDescription"] in html_unescape(home), "home has its SEO title + description")
 check("registered migration agent" in home.split("<footer")[0], "home body refers visa questions to a registered migration agent")
 check(not re.search(r"\bfree consultation|within (24 hours|one business day)|guarantee(d)? (place|visa|job)|100% |best price", home, re.I), "home makes no unapproved promises")
 check('"WebSite"' in home and '"Organization"' in home, "home has Organization + WebSite structured data")
-# 10b. Home style A "four doors" (owner 25 Nov 2026; replaces the long v2 home and its word-count bar, cancelled 23 Nov)
+# 10b. Home as on the live Wix site (owner 3 Dec 2026: version 1 copies the Wix design; style A "four doors" waits in group_pages.home)
 import group_pages as _gp
 body_home = home.split("<main")[1].split("</main>")[0]
-words_home = len(re.sub(r"<[^>]+>", " ", body_home).split())
-check(words_home <= 450, f"home body is short: one sentence, four doors, three steps, one button ({words_home} words ≤ 450)")
-check(body_home.count('<li class="door">') == 4 and all(f'href="{d[0]}"' in body_home and resolves(d[0]) for d in _gp.DOORS["en"]),
-      "home: four doors, each links a built page")
-check(all(f'href="{x[2]}"' in body_home and resolves(x[2]) for x in _gp.HOME_UI["en"]["pick"]), "home: help links (OSHC, homestay, families, take a break, English, blog) go to built pages")
+_hl = [h_ for h_ in re.findall(r'href="(/[^"#]*)', body_home)]
+check(all(resolves(h_) for h_ in _hl) and len(_hl) >= 20, f"home: every link on the page goes to a built page ({len(_hl)} links)")
+check('id="paths"' in body_home and 'id="homestay"' in body_home and 'href="#paths"' in body_home,
+      "home: Wix sections — 'Start here: which visa are you on?' jumps to the paths, homestay band")
+check(all(f'href="{u}"' in body_home for u in ("/oshc", "/homestay", "/english-practice", "/courses", "/fast-track-courses")),
+      "home: links health cover, homestay, English practice, courses, Working Holiday")
 check("utm_" not in home, "home: no tracking parameters")
 check("Our team replies in Thai or English" in html_unescape(home), "home: our team replies in Thai or English (owner rule)")
 check("Maya" not in body_home or "fictional, AI-generated characters" in home, "home: Maya and Kenji, if shown, are labelled fictional AI characters")
-# 10b2. Menu of 6 and footer (owner 25 Nov 2026)
-_nav = home.split('<nav class="wide">')[1].split("</nav>")[0]
-check(re.findall(r'href="([^"]+)"', _nav) == [p_ for _, p_ in _gp.NAV["en"]], "menu: Study, Working Holiday, Nursing and care, Student help, Learn English, Contact us")
+# 10b2. Menu and footer: the live Wix header (owner 3 Dec 2026: version 1 copies the Wix design)
+_nav = home.split('<nav class="weh-nav"')[1].split("</nav>")[0]
+check(re.findall(r'href="([^"]+)"', _nav) == [p_ for _, p_ in _gp.NAV["en"] + _gp.NAV_MORE["en"]] and all(resolves(p_) for _, p_ in _gp.NAV["en"] + _gp.NAV_MORE["en"]),
+      "menu as on Wix: Home, Courses, Working Holiday, Health cover, Student services, English practice, Guides, More (Nursing, Migration support, About, FAQs)")
+_hdr = home.split("<header")[1].split("</header>")[0]
+check('class="weh-cta" href="/contact-us"' in _hdr.replace("class=weh-cta", 'class="weh-cta"') or 'href="/contact-us" class=weh-cta' in _hdr,
+      "header: red Contact pill")
+check(re.search(r'src="/assets/img/we-logo\.(png|webp)"', _hdr) is not None and (ROOT / "assets/img/we-logo.png").exists(), "header: the We International logo from Wix, served from our own site")
+check('<p class="wei-hsbar"><a href="/homestay">' in home, "navy homestay strip under the header (as on Wix)")
+_mob = _hdr.split('<nav class="weh-mob"')[1].split("</nav>")[0]
+check(set(re.findall(r'href="([^"]+)"', _mob)) == {p_ for _, p_ in _gp.NAV["en"] + _gp.NAV_MORE["en"]} | {"/contact-us"}, "phone menu lists every menu item + Contact")
 _ft = home.split('<footer')[1]
 check('href="https://weintergames.com/"' in _ft and 'rel="noopener"' in _ft and all(f'href="{h}"' in _ft for h in ("/take-a-break", "/families", "/english-practice", "/blog")),
       "footer: game studio line + Learn English, Take a break, Families, Blog")
-check((SITE / "courses/nursing-pathways-australia.html").read_text().split('<nav class="wide">')[1].split("</nav>")[0].count("aria-current") == 1,
-      "menu marks one item on a sub-page (Nursing, not Study)")
+_nn = (SITE / "courses/nursing-pathways-australia.html").read_text().split('<nav class="weh-nav"')[1].split("</nav>")[0]
+check(_nn.count("aria-current") == 1 and 'href="/courses/nursing-pathways-australia" aria-current' in _nn and "weh-more is-cur" in _nn,
+      "menu marks one item on a sub-page (Nursing under More, not Courses)")
+check(home.split('<nav class="weh-nav"')[1].split("</nav>")[0].count("aria-current") == 1 and 'href="/" aria-current' in home, "home marks Home only")
 for rel in ("take-a-break", "families", "th/take-a-break", "th/families"):
     s_ = (SITE / f"{rel}.html").read_text()
     check(s_.count("<h1>") == 1 and "weintergames.com" in s_ and "getwec" not in s_.lower().split("<footer")[0], f"/{rel}: one h1, links the game studio, sends nothing to GetWec")
@@ -246,7 +258,8 @@ for x in sd:
     check(f.exists(), f"/schools/{x['slug']} built in preview")
     s = f.read_text()
     check(s.count("<h1>") == 1 and "registered migration agent" in s and "offer letter" in s, f"/schools/{x['slug']} has one h1, visa note and fee caveat")
-    check(not re.search(r"\bguarantee|best price|100% |free consultation|<img", s, re.I), f"/schools/{x['slug']} makes no promises and shows no unsupplied images")
+    check(not re.search(r"\bguarantee|best price|100% |free consultation", s, re.I) and "<img" not in s.split('<main id="main">')[1].split("</main>")[0],
+          f"/schools/{x['slug']} makes no promises and shows no unsupplied images (site logo in the header only)")
     for c in x["courses"]:
         check(all(isinstance(c["fees"][col], int) for col in x["fee_columns"] if col in c["fees"]) and c["fees"]
               and (c.get("cricos") or "") in s and c["code"] in s, f"{x['slug']} {c['code']} fee + code (+ CRICOS when the school gave one) shown")
@@ -294,7 +307,7 @@ ep_ = (SITE / "privacy-policy.html").read_text()
 check(tp_.count("<h2>") == ep_.split('<main id="main">')[1].count("<h2>") and "ให้ถือตามฉบับภาษาอังกฤษ" in tp_ and "OAIC" in tp_ and "ซิดนีย์" in tp_ and "ไม่ใช้คุกกี้" in tp_,
       "/th/privacy-policy: same sections as the approved English notice, English prevails, Sydney, OAIC, no cookies")
 check(all('href="/th/privacy-policy"' in (SITE / f"{r}.html").read_text() for r in ("th/index", "th/contact-us", "th/charter-application")), "Thai footer and Thai form consent link the Thai privacy notice")
-navth = (SITE / "th/index.html").read_text().split('<nav class="wide">')[1].split("</nav>")[0]
+navth = (SITE / "th/index.html").read_text().split('<nav class="weh-nav"')[1].split("</nav>")[0]
 check('href="/th/courses"' in navth and 'href="/th/english-practice"' in navth and 'href="/courses"' not in navth
       and 'href="/th/blog"' in (SITE / "th/index.html").read_text().split("<footer")[1], "Thai nav links Thai pages; Thai footer links the Thai blog")
 tm = (SITE / "th/migration-support.html").read_text()
@@ -350,9 +363,10 @@ for name_, en_path in TH_SYNC.items():
 _he, _ht = (json.loads((ROOT / f).read_text()) for f in ("content/home.json", "content/th/home.json"))
 check(_shape(_he) == _shape(_ht), "content/th/home.json has the same fields and list lengths as content/home.json")
 _me, _mt = ((SITE / f).read_text().split('<main id="main">')[1].split("</main>")[0] for f in ("index.html", "th/index.html"))
-check(_me.count("<h2") == _mt.count("<h2") and _mt.count('<li class="door">') == _me.count('<li class="door">') == 4
-      and _mt.count('<li><a href="/th/') == _me.count('<li><a href="/') - _me.count('<li><a href="/th/'),
-      "/th/ has the same sections, doors and help links as / (all Thai pages)")
+_le = [h_ for h_ in re.findall(r'href="(/[^"#]*)', _me) if not h_.startswith("/post/")]
+_lt = [h_ for h_ in re.findall(r'href="(/[^"#]*)', _mt) if not h_.startswith("/post/")]
+check(_me.count("<h2") == _mt.count("<h2") and all(resolves(h_) for h_ in _lt),
+      "/th/ has the same sections as / and every link goes to a built page")
 
 # /th/courses is the same 97-course catalogue as /courses (22 Nov 2026): every English value has Thai words,
 # the same course ids, topic and group anchors, Thai group names, course titles kept English (lang="en")
@@ -747,7 +761,7 @@ for _f, _href in (("index.html", "/charter-application"), ("th/index.html", "/th
           f"{_f}: Apply button in the hero → {_href}")
     if "#" in _href:
         check('id="' + _href.split("#")[1] + '"' in (SITE / (_href.split("#")[0].lstrip("/") + ".html")).read_text(), f"{_href} anchor exists")
-check(home.count('class="btn apply" href="/charter-application"') == 3, "home: Apply in the hero, under the 3 steps and in the last box")
+check(len(re.findall(r'class="btn[^"]*\bapply\b[^"]*" href="/charter-application"', home)) == 3, "home: Apply in the hero, under the 3 steps and in the last box")
 
 # 18. 29 Nov 2026 (WEI-SCHOOL-BACKLOG-1120 item 4): Cert IV Ageing Support + Leadership Diploma, both approved schools
 import schools as _sc18
