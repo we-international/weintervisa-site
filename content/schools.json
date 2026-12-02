@@ -1,5 +1,5 @@
 {
- "_about": "Schools that replied to us and sent their own files (WEI-SCHOOL-BACKLOG-1120 step 4). Use only what the school sent. 'approved': false = preview only; the production build leaves the school out until the owner approves (owner approved Alana Kaye College and Frontier Education on 22 Nov 2026). Add a school = add one object.",
+ "_about": "Schools that replied to us and sent their own files (WEI-SCHOOL-BACKLOG-1120 step 4). Use only what the school sent. 'approved': false = preview only; the production build leaves the school out until the owner approves (owner approved Alana Kaye College and Frontier Education on 22 Nov 2026; VIA Education approved by the Web & CRM team on 3 Dec 2026 under the owner's rule of 3 Dec 2026: non-money content decisions are made by the team, Nora informed). Add a school = add one object.",
  "schools": [
   {
    "slug": "alana-kaye-college",
@@ -264,7 +264,7 @@
   {
    "slug": "via-education",
    "name": "VIA Education",
-   "approved": false,
+   "approved": true,
    "summary": "Hospitality management, human resources, project management, leadership and marketing courses in central Sydney.",
    "campuses": [
     "Sydney (Levels 4 & 5, 565 George Street, NSW)"

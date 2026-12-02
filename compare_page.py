@@ -425,11 +425,16 @@ def rows(spec, lang):
         who = t["cricos"].format(c=c.get("cricos", ""), k=c["code"])
         rest.append({"name": s["name"], "who": who,
                      "len": t["weeks"].format(w=c["weeks"]), "where": " · ".join(s["campuses"]),
-                     "fee": t["two_fees"].format(a=t.get("cols", {}).get(a, a), x=money(c["fees"][a]), b=t.get("cols", {}).get(b, b), y=money(c["fees"][b])),
+                     # a column the school's file has no price for (e.g. VIA: overseas) reads "Ask us", as on the school page
+                     "fee": t["two_fees"].format(a=t.get("cols", {}).get(a, a), x=fee_or_ask(c, a, lang), b=t.get("cols", {}).get(b, b), y=fee_or_ask(c, b, lang)),
                      "href": f'{t["pre"]}/schools/{s["slug"]}', "weeks": c["weeks"],
                      "low": min(c["fees"].values())})
     out += sorted(rest, key=lambda r: (r["weeks"], r["low"]))
     return out
+
+
+def fee_or_ask(c, col, lang):
+    return money(c["fees"][col]) if c["fees"].get(col) else ("Ask us" if lang == "en" else "ถามเรา")
 
 
 def table(spec, lang):

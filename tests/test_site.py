@@ -757,12 +757,14 @@ for _slug, _code, _lv, _fld, _fld_t in (("ageing-support-certificate-iv", "CHC43
     _t = (SITE / f"th/courses/{_slug}.html").read_text()
     _r = _e.split("<tbody>")[1].split("</tbody>")[0]
     _rt = _t.split("<tbody>")[1].split("</tbody>")[0]
-    _cs = [(sl, next(c for c in _sch[sl]["courses"] if c["code"] == _code)) for sl in ("alana-kaye-college", "frontier-education")]
+    _cs = [(s_["slug"], next(c for c in s_["courses"] if c["code"] == _code)) for s_ in _sc18.APPROVED if any(c["code"] == _code for c in s_["courses"])]
+    _cs = [(sl, c) for sl, c in _cs if sl in _sch]
     _amts = [f"A${v:,}" for _, c in _cs for v in c["fees"].values()]
+    _n = len(_cs)
     _short = min(_cs, key=lambda x: (x[1]["weeks"], min(x[1]["fees"].values())))[0]
-    check(_r.count("<tr>") == 2 and _rt.count("<tr>") == 2 and "KCA" not in _r and "Charter" not in _r
+    check(_n >= 2 and _r.count("<tr>") == _n and _rt.count("<tr>") == _n and "KCA" not in _r and "Charter" not in _r
           and _r.index(_sch[_short]["name"]) == min(_r.index(_sch[sl]["name"]) for sl, _ in _cs),
-          f"/courses/{_slug}: the 2 approved schools that sent {_code}, shortest (then cheapest) first")
+          f"/courses/{_slug}: the {_n} approved schools that sent {_code}, shortest (then cheapest) first")
     check(all(a in _r and a in _rt for a in _amts) and all(c["cricos"] in _r for _, c in _cs),
           f"/courses/{_slug} (EN + TH): every A$ and CRICOS code matches content/schools.json")
     check("Applying from overseas" not in _rt and "สมัครจากต่างประเทศ" in _rt and "อยู่ออสเตรเลียแล้ว" in _rt,
@@ -780,28 +782,29 @@ for _slug, _code, _lv, _fld, _fld_t in (("ageing-support-certificate-iv", "CHC43
 # school pages link each course that has a comparison; schools.COMPARE matches compare_page.SPECS
 _spec_codes = {c: s["slug"] for s in _cmp0.SPECS for c in s["codes"] if any(c in [x["code"] for x in sc["courses"]] for sc in _sc18.ALL)}
 check(_sc18.COMPARE == _spec_codes, f"schools.COMPARE = compare pages that list an approved school's course ({sorted(_spec_codes)})")
-for _sl in ("alana-kaye-college", "frontier-education"):
+for _sl in ("alana-kaye-college", "frontier-education", "via-education"):
     _sp, _spt = (SITE / f"schools/{_sl}.html").read_text(), (SITE / f"th/schools/{_sl}.html").read_text()
     _want = [v for c, v in _sc18.COMPARE.items() if any(x["code"] == c for x in _sch[_sl]["courses"])]
     check(all(f'class="cmp-link" href="/courses/{v}"' in _sp and f'class="cmp-link" href="/th/courses/{v}"' in _spt for v in _want)
           and _sp.count('class="cmp-link"') == len(_want), f"/schools/{_sl} (EN + TH): {len(_want)} courses link their comparison page")
 
 # 19. 2 Dec 2026 (WEI-SCHOOL-BACKLOG-1120 items 1+4): VIA Education sent its 2027 onshore promotion price list.
-# Preview only (approved: false) until the owner approves; comparison pages stay on approved schools in preview too.
+# Approved 3 Dec 2026 by the Web & CRM team (owner rule 3 Dec: non-money content decisions by the team, Nora informed).
 _via = next(x for x in _json.loads((ROOT / "content/schools.json").read_text())["schools"] if x["slug"] == "via-education")
-check(_via["approved"] is False and "via-education" not in [s_["slug"] for s_ in _sc18.APPROVED], "VIA Education is preview only until the owner approves")
+check(_via["approved"] is True and "via-education" in [s_["slug"] for s_ in _sc18.APPROVED], "VIA Education is approved (3 Dec 2026)")
 check(subprocess.run([sys.executable, "-c", "import sys; sys.argv=['x','--production']; import schools; "
-                      "sys.exit(0 if 'via-education' not in [s['slug'] for s in schools.SCHOOLS] else 1)"], cwd=ROOT).returncode == 0,
-      "production build leaves VIA Education out")
+                      "sys.exit(0 if 'via-education' in [s['slug'] for s in schools.SCHOOLS] else 1)"], cwd=ROOT).returncode == 0,
+      "production build includes VIA Education")
 _vp, _vt = (SITE / "schools/via-education.html").read_text(), (SITE / "th/schools/via-education.html").read_text()
 _vtot = {"SIT60322": [27700, 20000, 6800], "SIT50422": [13400], "BSB50320": [5900], "BSB40920": [5900]}
 check(all(f"A${v:,}" in _vp and f"A${v:,}" in _vt for vs in _vtot.values() for v in vs) and _vp.count("A$8,750") == 9,
       "/schools/via-education (EN + TH): totals = tuition + materials + A$200 enrolment (Kitchen A$27,700, 9 business courses A$8,750)")
 check("31 March 2027" in _vp and "31 มี.ค. 2027" in _vt and _vp.count("Ask us") == len(_via["courses"]) and _vt.count('<td data-col="Applying from overseas">ถามเรา</td>') == len(_via["courses"]),
       "/schools/via-education: promotion end date shown, overseas fee is 'Ask us' (the file is onshore only)")
-check('class="cmp-link"' not in _vp and 'class="cmp-link"' not in _vt, "an unapproved school links no comparison page")
-check("VIA Education" not in (SITE / "courses/leadership-management-diploma.html").read_text(),
-      "comparison pages stay on approved schools in preview (BSB50420 page unchanged until VIA is approved)")
+_ld = (SITE / "courses/leadership-management-diploma.html").read_text()
+check("VIA Education" in _ld and "Already in Australia: A$8,750 · Applying from overseas: Ask us" in _ld
+      and "ถามเรา" in (SITE / "th/courses/leadership-management-diploma.html").read_text(),
+      "/courses/leadership-management-diploma lists VIA (BSB50420); no overseas price in its file = 'Ask us' / 'ถามเรา'")
 check("VIA Education" not in (SITE / "courses.html").read_text(), "/courses still names no college")
 
 # Image weight (29 Nov 2026): phone visitors get WebP, every local <img> has a size, posts load light
