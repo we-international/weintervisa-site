@@ -260,6 +260,166 @@
      }
     }
    ]
+  },
+  {
+   "slug": "via-education",
+   "name": "VIA Education",
+   "approved": false,
+   "summary": "Hospitality management, human resources, project management, leadership and marketing courses in central Sydney.",
+   "campuses": [
+    "Sydney (Levels 4 & 5, 565 George Street, NSW)"
+   ],
+   "cricos": "03562G",
+   "rto": "45076",
+   "website": "https://www.via.edu.au",
+   "intakes": "2027: 25 Jan, 22 Feb, 19 Apr, 17 May, 12 Jul, 9 Aug, 4 Oct, 1 Nov",
+   "fee_columns": [
+    "Already in Australia",
+    "Applying from overseas"
+   ],
+   "fee_note": "Total course fee in AUD: tuition + materials fee + the A$200 enrolment fee (first enrolment, not refunded). These are VIA's 2027 promotion prices for students already in Australia, valid until 31 March 2027. Applying from overseas: ask us. Kitchen Management stream: A$2,600 a term for terms 1–6 and A$1,600 a term for terms 7–12; materials A$2,300 in total, with a one-off A$800 equipment fee. The Diploma and Advanced Diploma of Hospitality Management include 360 hours of work placement. The 52-week fast track is for students who finished the Diploma of Hospitality Management and get approved credit transfer; the school sets the real length after checking. Business courses run in the morning or the afternoon, subject to places.",
+   "source": {
+    "file": "onshore VIA 2027 Q1 1.pdf (Promotion 2027, Onshore)",
+    "received": "2026-12-02",
+    "year": "2027"
+   },
+   "courses": [
+    {
+     "code": "SIT60322",
+     "name": "Advanced Diploma of Hospitality Management (Kitchen Management stream)",
+     "cricos": "110915H",
+     "weeks": 156,
+     "fees": {
+      "Already in Australia": 27700
+     }
+    },
+    {
+     "code": "SIT50422",
+     "name": "Diploma of Hospitality Management (Food and Beverage stream)",
+     "cricos": "110914J",
+     "weeks": 104,
+     "fees": {
+      "Already in Australia": 13400
+     }
+    },
+    {
+     "code": "SIT60322",
+     "name": "Advanced Diploma of Hospitality Management (Food and Beverage stream)",
+     "cricos": "110915H",
+     "weeks": 156,
+     "fees": {
+      "Already in Australia": 20000
+     }
+    },
+    {
+     "code": "SIT60322",
+     "name": "Advanced Diploma of Hospitality Management (fast track after the Diploma)",
+     "cricos": "110915H",
+     "weeks": 52,
+     "fees": {
+      "Already in Australia": 6800
+     }
+    },
+    {
+     "code": "BSB40420",
+     "name": "Certificate IV in Human Resource Management",
+     "cricos": "103904C",
+     "weeks": 80,
+     "fees": {
+      "Already in Australia": 8750
+     }
+    },
+    {
+     "code": "BSB50320",
+     "name": "Diploma of Human Resource Management",
+     "cricos": "103905B",
+     "weeks": 52,
+     "fees": {
+      "Already in Australia": 5900
+     }
+    },
+    {
+     "code": "BSB60320",
+     "name": "Advanced Diploma of Human Resource Management",
+     "cricos": "103906A",
+     "weeks": 80,
+     "fees": {
+      "Already in Australia": 8750
+     }
+    },
+    {
+     "code": "BSB40920",
+     "name": "Certificate IV in Project Management Practice",
+     "cricos": "103933J",
+     "weeks": 52,
+     "fees": {
+      "Already in Australia": 5900
+     }
+    },
+    {
+     "code": "BSB50820",
+     "name": "Diploma of Project Management",
+     "cricos": "104078B",
+     "weeks": 80,
+     "fees": {
+      "Already in Australia": 8750
+     }
+    },
+    {
+     "code": "BSB40520",
+     "name": "Certificate IV in Leadership and Management",
+     "cricos": "103986G",
+     "weeks": 80,
+     "fees": {
+      "Already in Australia": 8750
+     }
+    },
+    {
+     "code": "BSB50420",
+     "name": "Diploma of Leadership and Management",
+     "cricos": "104309C",
+     "weeks": 80,
+     "fees": {
+      "Already in Australia": 8750
+     }
+    },
+    {
+     "code": "BSB60420",
+     "name": "Advanced Diploma of Leadership and Management",
+     "cricos": "104790M",
+     "weeks": 80,
+     "fees": {
+      "Already in Australia": 8750
+     }
+    },
+    {
+     "code": "BSB40820",
+     "name": "Certificate IV in Marketing and Communication",
+     "cricos": "104791K",
+     "weeks": 80,
+     "fees": {
+      "Already in Australia": 8750
+     }
+    },
+    {
+     "code": "BSB50620",
+     "name": "Diploma of Marketing and Communication",
+     "cricos": "104792J",
+     "weeks": 80,
+     "fees": {
+      "Already in Australia": 8750
+     }
+    },
+    {
+     "code": "BSB60520",
+     "name": "Advanced Diploma of Marketing and Communication",
+     "cricos": "104793H",
+     "weeks": 80,
+     "fees": {
+      "Already in Australia": 8750
+     }
+    }
+   ]
   }
  ]
 }

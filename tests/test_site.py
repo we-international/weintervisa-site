@@ -786,6 +786,24 @@ for _sl in ("alana-kaye-college", "frontier-education"):
     check(all(f'class="cmp-link" href="/courses/{v}"' in _sp and f'class="cmp-link" href="/th/courses/{v}"' in _spt for v in _want)
           and _sp.count('class="cmp-link"') == len(_want), f"/schools/{_sl} (EN + TH): {len(_want)} courses link their comparison page")
 
+# 19. 2 Dec 2026 (WEI-SCHOOL-BACKLOG-1120 items 1+4): VIA Education sent its 2027 onshore promotion price list.
+# Preview only (approved: false) until the owner approves; comparison pages stay on approved schools in preview too.
+_via = next(x for x in _json.loads((ROOT / "content/schools.json").read_text())["schools"] if x["slug"] == "via-education")
+check(_via["approved"] is False and "via-education" not in [s_["slug"] for s_ in _sc18.APPROVED], "VIA Education is preview only until the owner approves")
+check(subprocess.run([sys.executable, "-c", "import sys; sys.argv=['x','--production']; import schools; "
+                      "sys.exit(0 if 'via-education' not in [s['slug'] for s in schools.SCHOOLS] else 1)"], cwd=ROOT).returncode == 0,
+      "production build leaves VIA Education out")
+_vp, _vt = (SITE / "schools/via-education.html").read_text(), (SITE / "th/schools/via-education.html").read_text()
+_vtot = {"SIT60322": [27700, 20000, 6800], "SIT50422": [13400], "BSB50320": [5900], "BSB40920": [5900]}
+check(all(f"A${v:,}" in _vp and f"A${v:,}" in _vt for vs in _vtot.values() for v in vs) and _vp.count("A$8,750") == 9,
+      "/schools/via-education (EN + TH): totals = tuition + materials + A$200 enrolment (Kitchen A$27,700, 9 business courses A$8,750)")
+check("31 March 2027" in _vp and "31 มี.ค. 2027" in _vt and _vp.count("Ask us") == len(_via["courses"]) and _vt.count('<td data-col="Applying from overseas">ถามเรา</td>') == len(_via["courses"]),
+      "/schools/via-education: promotion end date shown, overseas fee is 'Ask us' (the file is onshore only)")
+check('class="cmp-link"' not in _vp and 'class="cmp-link"' not in _vt, "an unapproved school links no comparison page")
+check("VIA Education" not in (SITE / "courses/leadership-management-diploma.html").read_text(),
+      "comparison pages stay on approved schools in preview (BSB50420 page unchanged until VIA is approved)")
+check("VIA Education" not in (SITE / "courses.html").read_text(), "/courses still names no college")
+
 # Image weight (29 Nov 2026): phone visitors get WebP, every local <img> has a size, posts load light
 _IMG = ROOT / "assets" / "img"
 _sizes = json.loads((_IMG / "sizes.json").read_text())

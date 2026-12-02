@@ -159,15 +159,23 @@ SCHOOL_NOTE_TH = ("<p class=\"note-box\"><strong>เกี่ยวกับข�
 SUMMARY_TH = {  # Thai summary per school (same meaning as the English summary from the school's files)
     "alana-kaye-college": "คอร์สงานดูแล การศึกษาปฐมวัย บริการชุมชน ธุรกิจ และก่อสร้าง มี 2 วิทยาเขต",
     "frontier-education": "คอร์สธุรกิจ การโรงแรม การทำอาหาร ดูแลผู้สูงอายุ บริการชุมชน และ AI มี 2 วิทยาเขตในควีนส์แลนด์",
+    "via-education": "คอร์สบริหารการโรงแรม บริหารงานบุคคล บริหารโครงการ การเป็นหัวหน้าทีม และการตลาด ในใจกลางซิดนีย์",
 }
 INTAKES_TH = {
     "alana-kaye-college": "วันจันทร์ที่ 3 ของทุกเดือน",
     "frontier-education": "เปิดรับรอบพฤศจิกายน 2026 (สถาบันแจ้งเมื่อ 17 พ.ย. 2026)",
+    "via-education": "ปี 2027: 25 ม.ค. · 22 ก.พ. · 19 เม.ย. · 17 พ.ค. · 12 ก.ค. · 9 ส.ค. · 4 ต.ค. · 1 พ.ย.",
 }
 FEE_NOTE_TH = {
     "alana-kaye-college": "ค่าเรียนรวมทั้งคอร์สเป็นเงินดอลลาร์ออสเตรเลีย รวมค่าสมัคร A$300 และค่าอุปกรณ์การเรียน A$200 แล้ว "
                           "ผ่อนจ่ายได้ (งวดแรก A$1,500 แล้วจ่ายเป็นรายเทอม)",
     "frontier-education": "ค่าเรียนรวมทั้งคอร์สเป็นเงินดอลลาร์ออสเตรเลีย: ค่าเรียน + ค่าอุปกรณ์การเรียน + ค่าสมัคร A$250 ราคาเดียวกันทั้งบริสเบนและแคนส์ มัดจำ A$1,250 ถ้าอยู่ในออสเตรเลียแล้ว ถ้าสมัครจากต่างประเทศ งวดแรกจะสูงกว่า (เช่น ค่าเรียน A$5,000–6,600 บวกค่าอุปกรณ์และค่าลงทะเบียน) เรียนเป็นแพ็กเกจ 2–3 คอร์สถูกกว่า (เช่น Cert IV Kitchen Management + Diploma of Hospitality Management 78 สัปดาห์ รวม A$14,500) คุณสมบัติ: อายุ 18 ปีขึ้นไป จบ ม.5 หรือเทียบเท่า IELTS 5.5 หรือ PTE 46 (ถ้าต่ำกว่า อาจต้องเรียนภาษาอังกฤษก่อนสูงสุด 10 สัปดาห์)",
+    "via-education": "ค่าเรียนรวมทั้งคอร์สเป็นเงินดอลลาร์ออสเตรเลีย: ค่าเรียน + ค่าอุปกรณ์การเรียน + ค่าลงทะเบียน A$200 (จ่ายครั้งแรกครั้งเดียว ไม่คืนเงิน) "
+                     "เป็นราคาโปรโมชันปี 2027 ของ VIA สำหรับคนที่อยู่ในออสเตรเลียแล้ว ใช้ได้ถึง 31 มี.ค. 2027 ถ้าสมัครจากต่างประเทศ ถามเราได้ "
+                     "สาย Kitchen Management: เทอม 1–6 เทอมละ A$2,600 เทอม 7–12 เทอมละ A$1,600 ค่าอุปกรณ์รวม A$2,300 (รวมค่าอุปกรณ์ครัว A$800 จ่ายครั้งเดียว) "
+                     "Diploma และ Advanced Diploma of Hospitality Management มีฝึกงาน 360 ชั่วโมง "
+                     "สายเร็ว 52 สัปดาห์สำหรับคนที่เรียนจบ Diploma of Hospitality Management แล้วและได้เทียบโอนหน่วยกิต สถาบันจะกำหนดระยะเวลาจริงหลังตรวจ "
+                     "คอร์สธุรกิจมีรอบเช้าหรือรอบบ่าย ขึ้นอยู่กับที่ว่าง",
 }
 
 
@@ -197,7 +205,7 @@ def fee_table(s):
     cols = s["fee_columns"]
     head = "".join(f'<th scope="col" lang="en">{e(c)}</th>' for c in cols)
     body = "".join(
-        f'<tr><th scope="row" lang="en">{e(c["name"])}<span>{e(c["code"])}{" · CRICOS " + e(c["cricos"]) if c.get("cricos") else ""}</span>{schools.compare_link(c, "/th", '<span lang="th">เทียบโรงเรียน →</span>')}</th>'
+        f'<tr><th scope="row" lang="en">{e(c["name"])}<span>{e(c["code"])}{" · CRICOS " + e(c["cricos"]) if c.get("cricos") else ""}</span>{schools.compare_link(c, "/th", '<span lang="th">เทียบโรงเรียน →</span>', s)}</th>'
         f'<td data-col="ระยะเวลา">{c["weeks"]} สัปดาห์</td>'
         + "".join(f'<td data-col="{e(col)}">{schools.money(c["fees"][col]) if c["fees"].get(col) else "ถามเรา"}</td>' for col in cols) + "</tr>"
         for c in s["courses"])
