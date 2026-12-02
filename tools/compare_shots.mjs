@@ -82,13 +82,27 @@ async function measureOn(page, url, size, w) {
       const h = await f.evaluate(() => document.body.outerHTML).catch(() => "");
       // inline scripts of that frame hold data the page draws (e.g. the /courses catalogue) — saved as data, never run
       const js = await f.evaluate(() => [...document.scripts].filter(s => !s.src).map(s => s.textContent).join("\n;\n")).catch(() => "");
-      frameHtml = Object.assign(new String(h), { textLen: t.length, js });
+      // owner 3 Dec 2026: version 1 of the new site copies the Wix design, so keep the frame's CSS
+      // (every readable stylesheet, <head> included) and the images it shows (img + CSS backgrounds)
+      const css = await f.evaluate(() => [...document.styleSheets].map(ss => {
+        try { return [...ss.cssRules].map(r => r.cssText).join("\n"); } catch (e) { return "/* unreadable: " + (ss.href || "") + " */"; }
+      }).join("\n\n")).catch(() => "");
+      const imgs = await f.evaluate(() => {
+        const out = new Set([...document.images].map(i => i.currentSrc || i.src));
+        for (const el of document.querySelectorAll("*")) {
+          const b = getComputedStyle(el).backgroundImage;
+          for (const m of b.matchAll(/url\(["']?([^"')]+)["']?\)/g)) out.add(m[1]);
+        }
+        return [...out].filter(u => /^https:\/\/static\.wixstatic\.com\//.test(u));
+      }).catch(() => []);
+      frameHtml = Object.assign(new String(h), { textLen: t.length, js, css, imgs });
     }
   }
   m.allWords = frameText.join(" ").split(/\s+/).filter(Boolean).length;
   const img = await page.screenshot({ type: "jpeg", quality: 55, clip: { x: 0, y: 0, width: w,
     height: Math.min(MAXH[size], m.height) } }).catch(() => null);
-  return { status, loadMs, ...m, img, frameText, frameHtml: String(frameHtml), frameJs: frameHtml.js || "" };
+  return { status, loadMs, ...m, img, frameText, frameHtml: String(frameHtml), frameJs: frameHtml.js || "",
+    frameCss: frameHtml.css || "", frameImgs: frameHtml.imgs || [] };
 }
 
 const name0 = p => p === "/" ? "home" : p.slice(1).replace(/\//g, "_");
@@ -97,12 +111,29 @@ const report = [];
 for (const [size, opts] of Object.entries(sizes)) {
   const ctx = await browser.newContext(opts);
   for (const p of pages) {
-    const { img: liveImg, frameText: liveText, frameHtml: liveHtml, frameJs: liveJs, ...live } = await measure(ctx, LIVE + p, size, opts.viewport.width);
+    const { img: liveImg, frameText: liveText, frameHtml: liveHtml, frameJs: liveJs, frameCss: liveCss, frameImgs: liveImgs, ...live } = await measure(ctx, LIVE + p, size, opts.viewport.width);
     if (size === "phone" && liveText && liveText.length) {
       fs.mkdirSync(path.join(out, "text"), { recursive: true });
       if (liveHtml) fs.writeFileSync(path.join(out, "text", name0(p) + ".html"), liveHtml.replace(/<script[\s\S]*?<\/script>/gi, "") + "\n");
       if (liveJs && liveJs.length > 200) fs.writeFileSync(path.join(out, "text", name0(p) + ".inline.js.txt"), liveJs + "\n");
       fs.writeFileSync(path.join(out, "text", name0(p) + ".txt"), liveText.join("\n\n----- frame -----\n\n") + "\n");
+      if (liveCss) fs.writeFileSync(path.join(out, "text", name0(p) + ".css"), liveCss + "\n");
+      // page images (not blog posts), max 40 per page, saved once as wix-img/<media name>
+      if (!p.startsWith("/post/")) {
+        fs.mkdirSync(path.join(out, "wix-img"), { recursive: true });
+        const list = [];
+        for (const u of liveImgs.slice(0, 40)) {
+          const base = (u.split("/media/")[1] || "").split("/")[0].replace(/~/g, "-");
+          if (!/^[\w.-]+\.(png|jpe?g|webp|gif|svg)$/i.test(base)) continue;
+          list.push({ url: u, file: base });
+          const dest = path.join(out, "wix-img", base);
+          if (fs.existsSync(dest)) continue;
+          const orig = u.split("/v1/")[0]; // full-size original, not the resized copy
+          const r = await ctx.request.get(orig).catch(() => null);
+          if (r && r.ok()) fs.writeFileSync(dest, await r.body());
+        }
+        fs.writeFileSync(path.join(out, "text", name0(p) + ".images.json"), JSON.stringify(list, null, 1) + "\n");
+      }
     }
     await new Promise(r => setTimeout(r, 6000)); // go slowly on the live site
     const { img: newImg, frameText: _nt, frameHtml: _nh, frameJs: _nj, ...neu } = await measure(ctx, NEW + p, size, opts.viewport.width);
