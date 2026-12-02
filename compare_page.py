@@ -417,7 +417,7 @@ def rows(spec, lang):
         out.append({"name": w["name"], "who": t["whv"], "len": t["charter_len"], "where": w["city"],
                     "fee": fee, "href": href, "weeks": 52})
     rest = []
-    for s in schools.SCHOOLS:  # production: owner-approved schools only
+    for s in schools.APPROVED:  # owner-approved schools only, preview too (a new school waits for approval)
         c = next((c for c in s["courses"] if c["code"] in spec["codes"]), None)
         if not c:
             continue
@@ -465,7 +465,7 @@ def further(spec, lang):
     t = spec[lang]
     if "next" not in t:
         return ""
-    for s in schools.SCHOOLS:
+    for s in schools.APPROVED:
         c = next((c for c in s["courses"] if c["code"] == "CHC50121"), None)
         if c:
             return (f'<h2>{t["next_h"]}</h2><p>{e(t["next"].format(n=c["name"], c=c["code"], w=c["weeks"], f=money(min(c["fees"].values()))))} '

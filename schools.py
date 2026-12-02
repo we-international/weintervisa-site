@@ -16,6 +16,9 @@ PRODUCTION = "--production" in sys.argv
 
 ALL = json.loads((ROOT / "content/schools.json").read_text())["schools"]
 SCHOOLS = [s for s in ALL if s.get("approved") or not PRODUCTION]
+# Comparison pages and their "Compare schools" links use owner-approved schools only, in preview too: a new school
+# (approved: false) must not change a comparison page that is already live until the owner approves it.
+APPROVED = [s for s in ALL if s.get("approved")]
 
 NOTE = ("<p class=\"note-box\"><strong>About these details.</strong> They come from the school's own files. "
         "Fees and dates can change, so the school confirms the final fee and start date in your offer letter. "
@@ -28,7 +31,9 @@ COMPARE = {"CHC33021": "aged-care-certificate-iii", "CHC30121": "childcare-certi
            "CHC43015": "ageing-support-certificate-iv", "BSB50420": "leadership-management-diploma"}
 
 
-def compare_link(c, pre="", label="Compare schools →"):
+def compare_link(c, pre="", label="Compare schools →", s=None):
+    if s is not None and not s.get("approved"):
+        return ""
     slug = COMPARE.get(c["code"])
     return f'<a class="cmp-link" href="{pre}/courses/{slug}">{label}</a>' if slug else ""
 
@@ -55,7 +60,7 @@ def fee_table(s):
     cols = s["fee_columns"]
     head = "".join(f'<th scope="col">{e(c)}</th>' for c in cols)
     body = "".join(
-        f'<tr><th scope="row">{e(c["name"])}<span>{e(c["code"])}{" · CRICOS " + e(c["cricos"]) if c.get("cricos") else ""}</span>{compare_link(c)}</th>'
+        f'<tr><th scope="row">{e(c["name"])}<span>{e(c["code"])}{" · CRICOS " + e(c["cricos"]) if c.get("cricos") else ""}</span>{compare_link(c, s=s)}</th>'
         f'<td data-col="Length">{c["weeks"]} weeks</td>'
         + "".join(f'<td data-col="{e(col)}">{money(c["fees"][col]) if c["fees"].get(col) else "Ask us"}</td>' for col in cols) + "</tr>"
         for c in s["courses"])
