@@ -63,9 +63,37 @@ UI_EN = {
 }
 
 
+# The live Wix home uses emoji as icons; our site-wide rule (unslop, 27 Nov 2026) draws line icons instead.
+EMOJI_ICON = {"✅": "badge", "✓": "badge", "✈": "map", "✏": "pencil", "🌏": "map", "🎒": "cap", "🎓": "cap", "🎙": "mic",
+              "🎮": "blocks", "🏛": "book", "🏠": "home", "🏡": "home", "💬": "chat", "💻": "laptop", "📍": "pin", "📚": "book",
+              "📝": "pencil", "🗣": "talk", "🛂": "shield", "🛠": "tool", "🤖": "chip", "🧭": "map", "🩺": "care", "👋": ""}
+
+
+def no_emoji(markup):
+    """Swap emoji in text (never inside a tag) for our line icons; any other emoji is dropped."""
+    import re
+    import group_pages
+    emo = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u25B6]\uFE0F?\s?")
+    def fix(text):
+        return emo.sub(lambda m: (group_pages.icon(EMOJI_ICON[m.group(0)[0]]) + " ") if EMOJI_ICON.get(m.group(0)[0]) else "", text)
+    return "".join(part if part.startswith("<") else fix(part) for part in re.split(r"(<[^>]+>)", markup))
+
+
+def hl(heading):
+    """Wix hero: the last part of the heading in red ("Study in Australia, <red>your way.</red>")."""
+    a, sep, b = heading.rpartition(", ") if ", " in heading else heading.rpartition(" ")
+    return f'{e(a)}{e(sep)}<span class="hl">{e(b)}</span>' if a else e(heading)
+
+
 def render(posts, fmt_date, h=None, group_label=lambda g: g):
+    return no_emoji(_render(posts, fmt_date, h, group_label))
+
+
+def _render(posts, fmt_date, h=None, group_label=lambda g: g):
     h = h or HOME
     L = {**UI_EN, **h.get("ui", {})}
+    import group_pages  # Apply now (owner 28 Nov 2026, APP02): hero, under the 3 steps, last box
+    A = group_pages.HOME_UI["th" if L["contact"].startswith("/th") else "en"]
     en = L["en"]
     groups = {}
     for a in AREAS:
@@ -98,13 +126,13 @@ def render(posts, fmt_date, h=None, group_label=lambda g: g):
 {f'<img src="{e(p["cover"])}" alt="" loading="lazy">' if p.get("cover") else '<div class="noimg"></div>'}
 <span class="date">{fmt_date(p["date"])}</span><strong{en}>{e(p["title"])}</strong></a></li>""" for p in posts[:3])
     ready_img = img(h["readyImage"], "ready-img", w=900, h=563)
-    return f"""<p class="topnote">{e(L["topnote"])} <a href="#homestay">{e(L["findHs"])}</a></p>
-<section class="hero home-hero"><div class="wrap hero-grid"><div>
+    # the homestay strip is site-wide under the header now (group_pages.hs_bar, as on Wix)
+    return f"""<section class="hero home-hero"><div class="wrap hero-grid"><div>
 <p class="kicker">{e(h["title"])}</p>
-<h1>{e(h["heading"])}</h1>
+<h1>{hl(h["heading"])}</h1>
 <p class="lead">{e(h["intro"])}</p>
 <ul class="points">{points}</ul>
-<p class="actions"><a class="btn" href="#paths">{e(L["startBtn"])} →</a> <a class="btn ghost" href="{L["contact"]}">{e(L["talk"])}</a></p>
+<p class="actions"><a class="btn" href="#paths">{e(L["startBtn"])} →</a> <a class="btn ghost apply" href="{A["applyUrl"]}">{e(A["apply"])} →</a> <a class="btn ghost" href="{L["contact"]}">{e(L["talk"])}</a></p>
 </div><div class="hero-side">{hero_img}
 <p class="bubble"><strong>{e(L["mayaN"])}</strong> {e(h["guides"]["maya"])}</p>
 <p class="bubble alt"><strong>{e(L["kenjiN"])}</strong> {e(h["guides"]["kenji"])}</p>
@@ -170,6 +198,7 @@ def render(posts, fmt_date, h=None, group_label=lambda g: g):
 <h2>{e(L["howH"])}</h2>
 <ol class="flow flow3">{steps}</ol>
 <div class="tip maya"><strong>{e(L["mayaB"])}</strong> {e(h["maya"])}</div>
+<p class="actions"><a class="btn apply" href="{A["applyUrl"]}">{e(A["apply"])} →</a></p>
 </section>
 <section class="wrap narrow">
 <h2>{e(L["faqH"])}</h2>
@@ -184,7 +213,7 @@ def render(posts, fmt_date, h=None, group_label=lambda g: g):
 <section class="wrap ready">{ready_img}<div>
 <h2>{e(L["readyH"])}</h2>
 <p>{e(h["ready"])}</p>
-<p class="actions"><a class="btn" href="{L["contact"]}">{e(L["talk"])}</a> <a class="btn ghost" href="#paths">{e(L["choose"])}</a></p>
+<p class="actions"><a class="btn apply" href="{A["applyUrl"]}">{e(A["apply"])} →</a> <a class="btn ghost" href="{L["contact"]}">{e(L["talk"])}</a> <a class="btn ghost" href="#paths">{e(L["choose"])}</a></p>
 <p class="small">{e(L["qeac"])} · <a href="mailto:info@weintervisa.com">info@weintervisa.com</a></p>
 <p class="small">{e(h["characters"])}</p>
 </div></section>"""

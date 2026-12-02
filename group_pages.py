@@ -25,20 +25,77 @@ FT = {c["id"]: c for c in json.loads((ROOT / "content/fast-track.json").read_tex
 KIDS = json.loads((ROOT / "content/english-practice.json").read_text())["kids"]
 STUDIO = "https://weintergames.com/"
 
+# Owner 3 Dec 2026 09:51: version 1 of the new site copies the design and layout of the live Wix site
+# (header .weh: Home … Guides, More ▾, red Contact pill). The 25 Nov "6 items" menu waits for a later round.
 NAV = {
-    "en": [("Study", "/courses"), ("Working Holiday", "/fast-track-courses"),
-           ("Nursing and care", "/courses/nursing-pathways-australia"), ("Student help", "/student-services"),
-           ("Learn English", "/english-practice"), ("Contact us", "/contact-us")],
-    "th": [("เรียนต่อ", "/th/courses"), ("Working Holiday", "/th/fast-track-courses"),
-           ("พยาบาลและงานดูแล", "/th/courses/nursing-pathways-australia"), ("ช่วยนักเรียน", "/th/student-services"),
-           ("เรียนอังกฤษ", "/th/english-practice"), ("ติดต่อเรา", "/th/contact-us")],
+    "en": [("Home", "/"), ("Courses", "/courses"), ("Working Holiday", "/fast-track-courses"), ("Health cover", "/oshc"),
+           ("Student services", "/student-services"), ("English practice", "/english-practice"), ("Guides", "/blog")],
+    "th": [("หน้าแรก", "/th/"), ("คอร์สเรียน", "/th/courses"), ("Working Holiday", "/th/fast-track-courses"), ("ประกันสุขภาพ", "/th/oshc"),
+           ("บริการนักเรียน", "/th/student-services"), ("ฝึกภาษาอังกฤษ", "/th/english-practice"), ("บทความ", "/th/blog")],
 }
+NAV_MORE = {
+    "en": [("Nursing pathways", "/courses/nursing-pathways-australia"), ("Migration support", "/migration-support"),
+           ("About us", "/about-we-international"), ("FAQs", "/frequently-asked-questions")],
+    "th": [("เส้นทางพยาบาล", "/th/courses/nursing-pathways-australia"), ("Migration support", "/th/migration-support"),
+           ("เกี่ยวกับเรา", "/th/about-we-international"), ("คำถามที่พบบ่อย", "/th/frequently-asked-questions")],
+}
+NAV_CTA = {"en": ("Contact", "/contact-us"), "th": ("ติดต่อเรา", "/th/contact-us")}
 
 
 def nav_current(path, items):
-    """The one menu item for this page: the longest menu path the page sits under."""
-    hits = [p for _, p in items if path == p or path.startswith(p + "/")]
+    """The one menu item for this page: the longest menu path the page sits under (Home only on the home page)."""
+    hits = [p for _, p in items if path == p or (p not in ("/", "/th/") and path.startswith(p + "/"))
+            or (p == "/th/" and path == "/th")]
     return max(hits, key=len) if hits else None
+
+
+def hs_bar(lang):
+    """The navy strip under the Wix header (WEI-HSBAR): new arrivals → homestay."""
+    if lang == "th":
+        return ('<p class="wei-hsbar"><a href="/th/homestay">เพิ่งมาออสเตรเลีย? เริ่มจากพักกับโฮสต์แฟมิลีที่ผ่านการคัดกรอง'
+                '<span class="wl"> · </span><u>หาโฮมสเตย์ →</u></a></p>')
+    return ('<p class="wei-hsbar"><a href="/homestay">New to Australia? Stay with a screened host family first'
+            '<span class="wl"> · </span><u>Find a homestay →</u></a></p>')
+
+
+SOCIAL = [("Facebook", "https://www.facebook.com/113772648238480"), ("Instagram", "https://www.instagram.com/weintervisa"),
+          ("TikTok", "https://www.tiktok.com/@weintervisa"), ("LinkedIn", "https://www.linkedin.com/company/133425439"),
+          ("YouTube", "https://www.youtube.com/channel/UC-Kiihd4RZgzIlnZsTzrfYA")]
+
+
+def wix_footer(lang, company, config):
+    """Footer as on the live Wix site: company column + Study / Support / About, the general-information line,
+    then our group links (owner 25 Nov) and the partner line."""
+    t = lang == "th"
+    p = "/th" if t else ""
+    cols = [
+        ("เรียน" if t else "Study", [("คอร์สทั้งหมด" if t else "Explore courses", f"{p}/courses"), ("Working Holiday", f"{p}/fast-track-courses"),
+                                      ("เส้นทางพยาบาล" if t else "Nursing pathways", f"{p}/courses/nursing-pathways-australia"),
+                                      ("ฝึกภาษาอังกฤษ" if t else "English practice", f"{p}/english-practice")]),
+        ("ช่วยเหลือ" if t else "Support", [("บริการนักเรียน" if t else "Student services", f"{p}/student-services"),
+                                          ("ประกันสุขภาพ (OSHC)" if t else "Health cover (OSHC)", f"{p}/oshc"),
+                                          ("โฮมสเตย์" if t else "Homestay", f"{p}/homestay"),
+                                          ("Migration support", f"{p}/migration-support")]),
+        ("เกี่ยวกับเรา" if t else "About", [("เกี่ยวกับเรา" if t else "About us", f"{p}/about-we-international"),
+                                           ("บทความ" if t else "Guides & news", f"{p}/blog"),
+                                           ("คำถามที่พบบ่อย" if t else "FAQs", f"{p}/frequently-asked-questions"),
+                                           ("ติดต่อเรา" if t else "Contact", f"{p}/contact-us"),
+                                           ("ความเป็นส่วนตัว" if t else "Privacy Policy", f"{p}/privacy-policy")]),
+    ]
+    abn = f" · ABN {e(config['abn'])}" if config.get("abn") else ""
+    first = (f'<div><p><strong>{company}</strong>{abn}<br><a href="mailto:info@weintervisa.com">info@weintervisa.com</a><br>'
+             f'{"ก่อตั้ง 2023 · ซิดนีย์ ออสเตรเลีย" if t else "Est. 2023 · Sydney, Australia"}<br>'
+             f'<a href="https://www.pieronline.org/qeac" target="_blank" rel="noopener">QEAC {"เลขที่" if t else "No."} {e(config["qeac"])}</a></p>'
+             f'<p class="social">{"".join(f"<a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{n}</a>" for n, u in SOCIAL)}</p></div>')
+    rest = "".join(f'<div><h2>{h}</h2><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)}>{l}</a></li>" for l, u in items)}</ul></div>'
+                   for h, items in cols)
+    import thai_pages as tp
+    note = tp.FOOT_TH if t else ("We help with study and courses in Australia. We are not a migration agent: for visa advice we refer you to a "
+                                 "registered migration agent. Information on this site is general and is not migration, legal, tax or insurance advice.")
+    partners = (f'<p class="partner-foot">{"สำหรับพาร์ตเนอร์" if t else "For partners"}: <a href="{p}/referral-partners">'
+                f'{"มาเป็นพาร์ตเนอร์" if t else "Become a partner"}</a> · <a href="/partner-portal">{"เข้าสู่ระบบพาร์ตเนอร์" if t else "Partner login"}</a></p>')
+    return (f'<footer class="foot"><div class="foot-grid">{first}{rest}</div>'
+            f'<div class="foot-more"><p class="disclaimer">{note}</p>{footer_links(lang)}{partners}</div></footer>')
 
 
 def footer_links(lang):

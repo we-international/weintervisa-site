@@ -25,7 +25,7 @@ COMPANY = "We International Education &amp; Visa Pty Ltd"
 CONFIG = json.loads((ROOT / "config.json").read_text())
 
 import group_pages  # noqa: E402
-NAV = group_pages.NAV["en"]  # owner 25 Nov 2026: 6 items; Games is not in the menu (footer → weintergames.com)
+NAV = group_pages.NAV["en"]  # owner 3 Dec 2026: the Wix menu; Games is not in the menu (footer → weintergames.com)
 
 
 def esc(s):
@@ -110,9 +110,19 @@ def page(title, body, *, path, description="", og_image="", jsonld=None, extra_h
     canonical = SITE + ("" if path == "/" else path)
     robots = '<meta name="robots" content="noindex, nofollow">' if PREVIEW else ""
     nav_items = tp.NAV_TH if lang == "th" else NAV
-    cur = group_pages.nav_current(path, nav_items)
-    nav = "".join(f'<a href="{p}"{" aria-current=page" if p == cur else ""}'
-                  f'{" class=talk" if i == len(nav_items) - 1 else ""}>{l}</a>' for i, (l, p) in enumerate(nav_items))
+    more = group_pages.NAV_MORE[lang]
+    cta_l, cta_p = group_pages.NAV_CTA[lang]
+    cur = group_pages.nav_current(path, nav_items + more + [(cta_l, cta_p)])
+    def link(l, p, cls=""):
+        return f'<a href="{p}"{" aria-current=page" if p == cur else ""}{f" class={cls}" if cls else ""}>{l}</a>'
+    in_more = any(p == cur for _, p in more)
+    more_lbl = "เพิ่มเติม" if lang == "th" else "More"
+    # Wix header (.weh, owner 3 Dec 2026): brand, menu, "More" drop-down, red Contact pill; under 1100 px a
+    # "Menu" button opens a 2-column list. <details> so it works with no script.
+    nav = ("".join(link(l, p) for l, p in nav_items)
+           + f'<details class="weh-more{" is-cur" if in_more else ""}"><summary>{more_lbl}</summary>'
+           + f'<div class="weh-drop">{"".join(link(l, p) for l, p in more)}</div></details>')
+    nav_mob = "".join(link(l, p) for l, p in nav_items[:6] + more[:2] + nav_items[6:] + more[2:]) + link(cta_l, cta_p, "weh-cta")
     alt_head, switch = lang_links(path, lang)
     extra_head = alt_head + extra_head
     th = lang == "th"
@@ -140,21 +150,24 @@ def page(title, body, *, path, description="", og_image="", jsonld=None, extra_h
 </head>
 <body>
 <a class="skip" href="#main">{"ข้ามไปที่เนื้อหา" if th else "Skip to content"}</a>
-<header class="top">
-  <a class="brand" href="{home_href}">We International</a>
+<header class="weh">
+ <div class="weh-in">
+  <a class="weh-brand" href="{home_href}" aria-label="{"We International หน้าแรก" if th else "We International homepage"}">
+   <img src="/assets/img/we-logo.png" alt="" width="52" height="43">
+   <strong>We International<small>Education &amp; Visa</small></strong>
+  </a>
+  <nav class="weh-nav" aria-label="{"เมนูหลัก" if th else "Main navigation"}">{nav}</nav>
   {switch}
-  <details class="menu"><summary aria-label="{"เมนู" if th else "Menu"}">{"เมนู" if th else "Menu"}</summary><nav>{nav}</nav></details>
-  <nav class="wide">{nav}</nav>
+  {link(cta_l, cta_p, "weh-cta")}
+  <details class="weh-menu"><summary>{"เมนู" if th else "Menu"} <span aria-hidden="true">☰</span></summary>
+   <nav class="weh-mob" aria-label="{"เมนูหลัก" if th else "Main navigation"}">{nav_mob}</nav></details>
+ </div>
+ {group_pages.hs_bar(lang)}
 </header>
 <main id="main">
 {body}
 </main>
-<footer class="foot">
-  <p><strong>{COMPANY}</strong>{(" · ABN " + esc(CONFIG["abn"])) if CONFIG.get("abn") else ""} · QEAC {esc(CONFIG["qeac"])}</p>
-  <p>{tp.FOOT_TH if th else "We help with study and courses in Australia. We are not a migration agent: for visa advice we refer you to a registered migration agent."}</p>
-  {group_pages.footer_links(lang)}
-  <p><a href="{"/th/contact-us" if th else "/contact-us"}">{"ติดต่อเรา" if th else "Contact"}</a> · <a href="{"/th/privacy-policy" if th else "/privacy-policy"}">{"ความเป็นส่วนตัว" if th else "Privacy"}</a> · <a href="mailto:info@weintervisa.com">info@weintervisa.com</a></p>
-</footer>
+{group_pages.wix_footer(lang, COMPANY, CONFIG)}
 </body>
 </html>
 """
@@ -239,11 +252,11 @@ def build():
         urls_extra.append(f"/blog/categories/{c['slug']}")
 
     # Home — from the CMS home draft (content/home.json), see home_page.py
-    # Home style A "four doors" (owner 25 Nov 2026, group_pages.home); the v2 long home (home_page.render)
-    # stays in the repo — its sections live on the door pages (courses, homestay, English practice, FAQ, blog).
+    # Owner 3 Dec 2026: version 1 copies the live Wix design, so the home is again the long home rebuilt from the
+    # live Wix page (home_page.render). Style A "four doors" (group_pages.home) is kept for a later round.
     import home_page
-    write("index.html", page(home_page.HOME["seoTitle"], group_pages.home("en"), path="/",
-          description=home_page.HOME["seoDescription"],
+    write("index.html", page(home_page.HOME["seoTitle"], home_page.render(posts, fmt_date), path="/",
+          description=home_page.HOME["seoDescription"], og_image="/assets/share-en.png",
           jsonld=home_page.jsonld(SITE, html.unescape(COMPANY), posts)))
 
     # Redirects (static: meta refresh + canonical). /welcome was the Wix home; /games moved.
@@ -272,7 +285,7 @@ def build():
     # Thai pages (/th/...) — see thai_pages.py
     import thai_pages
     write("th/index.html", page(thai_pages.HOME_TITLE, thai_pages.home(posts, fmt_date), path="/th/",
-          description=thai_pages.HOME_DESC, lang="th"))
+          description=thai_pages.HOME_DESC, lang="th", og_image="/assets/share-th.png"))
     urls_extra.append("/th/")
     import thai_more
     write("th/blog.html", page(thai_more.BLOG_TITLE, thai_more.blog_body(posts, fmt_date, blog_cats), path="/th/blog",
