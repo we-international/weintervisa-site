@@ -65,13 +65,16 @@ def render(d=None):
     k = d["kids"]
     kids = "".join(f"""<li class="path"><span class="tag">{e(a)}</span><h3>{e(t)}</h3><p>{e(b)}</p>
 <a href="{e(u)}" target="_blank" rel="noopener">{e(L["etsy"])} ↗</a></li>""" for a, t, b, u in k["items"])
+    # Wix shows the second line of the title in red ("Have fun doing it."); split after the first full stop.
+    a, dot, b = d["h1"].partition(". ")
+    h1 = f'{e(a)}.<br><span class="h1-red">{e(b)}</span>' if dot and b else e(d["h1"])
     return f"""<section class="hero home-hero"><div class="wrap hero-grid"><div>
 <p class="kicker">{e(d["kicker"])}</p>
-<h1>{e(d["h1"])}</h1>
+<h1>{h1}</h1>
 <p class="lead">{e(d["lead"])}</p>
 <ul class="points">{points}</ul>
 <p class="actions"><a class="btn" href="#quiz">{e(L["quizBtn"])} →</a> <a class="btn ghost" href="#watch">{e(L["watchBtn"])}</a></p>
-</div><div class="hero-side">{img(d["heroImage"], "hero-img", lazy=False, w=1200, h=750)}
+</div><div class="hero-side ep-side">{img(d["heroImage"], "hero-img", lazy=False, w=1200, h=750)}
 <p class="bubble wide-only"><strong>{e(L["mayaN"])}</strong> {e(d["maya"])}</p>
 <p class="bubble alt wide-only"><strong>{e(L["kenjiN"])}</strong> {e(d["kenji"])}</p>
 </div></div></section>

@@ -4,6 +4,8 @@ Only facts we can stand behind: no promised reply times, prices or "free" claims
 approves them (see GetWec KB questions). Visa questions always go to a registered migration agent.
 Each entry: path (no leading slash) → (title, description, body HTML).
 """
+from group_pages import icon
+
 
 CONSENT = """<div class="field check">
   <label><input type="checkbox" name="consent" required> <span>I agree that We International Education &amp; Visa Pty Ltd may keep these details to contact me about my enquiry (<a href="/privacy-policy">privacy policy</a>).</span></label>
@@ -45,30 +47,26 @@ contact_form = f"""<form class="lead" data-lead-form="enquiry" novalidate>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>"""
 
-contact_body = f"""<section class="hero home-hero"><div class="wrap">
+contact_body = f"""<section class="hero home-hero contact-hero"><div class="wrap hero-grid contact-grid"><div>
 <p class="kicker">Contact our team</p>
-<h1>Let's talk about your next chapter</h1>
+<h1>Let's talk about your next chapter.</h1>
 <p class="lead">A question is a good place to start. Tell us what you want to study, where you are now and the language you prefer.</p>
-<p class="actions"><a class="btn" href="#enquiry">Send an enquiry ↓</a> <a class="btn ghost" href="/schedule">Book a time to talk</a></p>
-</div></section>
-<section class="wrap">
-<h2>Ways to reach us</h2>
-<ul class="paths">
-<li class="path"><h3>Send a message</h3><p>Use the form on this page. You can write in Thai or English.</p><a href="#enquiry">Go to the form ↓</a></li>
-<li class="path"><h3>Chat on Messenger</h3><p>Message our Facebook page.</p><a href="https://m.me/113772648238480" target="_blank" rel="noopener">Open Messenger ↗</a></li>
-<li class="path"><h3>Start by email</h3><p>Write to us any time.</p><a href="mailto:info@weintervisa.com">info@weintervisa.com</a></li>
-<li class="path"><h3>Book a time to talk</h3><p>Pick a topic, a way to talk (phone, video, LINE or email) and the days that suit you. We confirm the time with you.</p><a href="/schedule">Book a time to talk →</a></li>
+<p class="actions"><a class="btn" href="#enquiry">Send an enquiry ↓</a> <a class="btn btn-fb" href="https://m.me/113772648238480" target="_blank" rel="noopener">Chat on Messenger ↗</a></p>
+<ul class="reach">
+<li><span class="reach-ico">{icon("chat")}</span><div><h2>Chat on Messenger</h2><a href="https://m.me/113772648238480" target="_blank" rel="noopener">Message our Facebook page ↗</a></div></li>
+<li><span class="reach-ico">{icon("mail")}</span><div><h2>Start by email</h2><a href="mailto:info@weintervisa.com">info@weintervisa.com</a></div></li>
+<li><span class="reach-ico">{icon("calendar")}</span><div><h2>Book a time to talk</h2><p>Pick a topic, a way to talk (phone, video, LINE or email) and the days that suit you. We confirm the time with you.</p><a href="/schedule">Book a time to talk →</a></div></li>
+<li><span class="reach-ico">{icon("globe")}</span><div><h2>Online, wherever you are</h2><p>We confirm a contact method and appointment time with you. Mia, our AI assistant, can chat in many languages. Our team speaks Thai and English, so a reply from a person is in Thai or English.</p></div></li>
 </ul>
-<p><strong>Online, wherever you are.</strong> We work online and confirm a contact method and appointment time with you.
-Mia, our AI assistant, can chat in many languages. Our team speaks Thai and English, so a reply from a person is in Thai or English.</p>
-</section>
-<section class="wrap narrow" id="enquiry">
-<p class="kicker">Talk with our team</p>
-<p>Tell us about your plans. Please do not include passports, bank statements or visa documents: this is a study or service enquiry, not a visa application.
-Your enquiry is sent only when you submit the form and see the confirmation. Read our <a href="/privacy-policy">privacy policy</a> to see how we handle your details.</p>
+<p class="small">Please do not send passports, bank statements or visa documents through a general enquiry.</p>
+</div>
+<div class="form-card" id="enquiry">
+<p class="chip">Talk with our team</p>
+<h2>Tell us about your plans</h2>
+<p>You can write in Thai or English. This is a study or service enquiry, not a visa application. Your enquiry is sent only when you submit the form and see the confirmation. Read our <a href="/privacy-policy">privacy policy</a> to see how we handle your details.</p>
 {contact_form}
 {VISA_NOTE}
-</section>
+</div></div></section>
 <section class="wrap">
 <h2>Choose where to start</h2>
 <ul class="paths">

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from group_pages import icon
+from home_page import img
 
 ROOT = Path(__file__).resolve().parent
 e = html.escape
@@ -23,6 +24,7 @@ UI_EN = {
     "knowK": "Good to know", "knowH": "Living with a host family", "faqH": "Common questions",
     "endP": "Book your first home in Australia", "endS": "Apply through the button below — it only takes a few minutes.",
     "ask": "Ask us a question", "whyUs": "Why apply through us (3 reasons)", "endNote": "You'll be taken to AHN's website · Opens a new tab", "contact": "/contact-us",
+    "heroCap": "Maya &amp; Kenji · characters created with AI",
 }
 
 
@@ -43,14 +45,18 @@ def render(d=None):
     # Readability (28 Nov 2026): each "good to know" card folds; the title is the summary.
     know = "".join(f'<li class="path"><details class="group-fold ft-fold"><summary><div><h3>{e(t)}</h3></div></summary><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></details></li>' for t, items in d["know"])
     faq = "".join(f'<details class="faq"><summary>{e(q)}</summary><p>{e(ans)}</p></details>' for q, ans in d["faq"])
-    return f"""<section class="hero home-hero"><div class="wrap">
+    # Hero in the live Wix layout (3 Dec 2026, review/compare-47009946975): text left, the arrival picture right
+    # with its "characters created with AI" caption; one column of ticks like Wix.
+    photo = img(d.get("heroImage") or HS["heroImage"], "hero-img", lazy=False, w=1200, h=670)
+    side = f'<figure class="hero-fig">{photo}<figcaption class="small">{L["heroCap"]}</figcaption></figure>' if photo else ""
+    return f"""<section class="hero home-hero"><div class="wrap hero-grid"><div>
 <p class="kicker">{e(d["kicker"])}</p>
 <h1>{e(d["h1"])}</h1>
 <p class="lead">{e(d["lead"])}</p>
-<ul class="points two-col">{points}</ul>
+<ul class="points">{points}</ul>
 <p class="actions">{btn(L["find"])} <a class="btn ghost" href="#how">{e(L["how"])}</a></p>
 <p class="small">{e(d["applyNote"])}</p>
-</div></section>
+</div>{side}</div></section>
 <section class="wrap">
 <p class="kicker">{e(L["scamK"])}</p>
 <h2>{e(s["h2"])}</h2>

@@ -502,3 +502,29 @@ h2 { font-weight: 700; }
 .path.svc .svc-tile { width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #eaf3fb; color: var(--brand); margin-bottom: 4px; }
 .path.svc .svc-tile .ico { width: 24px; height: 24px; margin: 0; }
 @media (max-width: 719px) { .svc-card { display: none; } } /* on phones the same words follow as the section heading */
+/* 3 Dec 2026 — four more pages in the live Wix layout (review/compare-47009946975 text/{homestay,oshc,english-practice,contact-us}.css) */
+.hero-fig { margin: 0; }
+.hero-fig figcaption { margin-top: 8px; color: var(--muted); }
+.step-strip { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 12px 30px rgba(14,62,106,.08); }
+.h1-red { color: var(--red-btn); }
+.ep-side { position: relative; }
+@media (min-width: 900px) {
+  .ep-side .bubble { position: absolute; max-width: 250px; box-shadow: 0 10px 24px rgba(14,62,106,.16); background: #fff; margin: 0; font-size: 15px; }
+  .ep-side .bubble:not(.alt) { top: -18px; left: 18px; }
+  .ep-side .bubble.alt { bottom: -18px; right: 18px; }
+}
+.btn.btn-fb { background: #0a5bd8; border-color: #0a5bd8; color: #fff; }
+.btn.btn-fb:hover, .btn.btn-fb:focus-visible { background: #0847a8; border-color: #0847a8; }
+.contact-grid { align-items: start; }
+.reach { list-style: none; padding: 0; margin: 18px 0 10px; display: grid; gap: 12px; }
+.reach li { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.reach h2 { font-size: 17px; margin: 0 0 2px; color: var(--ink, #14212e); }
+.reach p { margin: 0 0 4px; color: var(--muted); font-size: 15px; }
+.reach a { font-size: 15px; overflow-wrap: anywhere; }
+.reach-ico { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 10px; background: #eef4fa; color: var(--brand); display: grid; place-items: center; }
+.reach-ico .ico { width: 20px; height: 20px; margin: 0; }
+.form-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: 0 18px 40px rgba(14,62,106,.10); min-width: 0; scroll-margin-top: 90px; }
+.form-card > h2 { margin-top: 6px; }
+.form-card .chip { display: inline-block; margin: 0; background: #eef4fa; color: var(--brand); font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+@media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
+@media (max-width: 480px) { .form-card { padding: 16px; border-radius: 16px; } }

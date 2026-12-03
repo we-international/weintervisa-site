@@ -44,5 +44,6 @@
     ["Who answers questions about my policy?", "The insurer. For questions about cover, claims or your policy, contact the insurance provider directly."],
     ["Will health cover affect my visa?", "Visa questions need a registered migration agent. We are an education agency and do not give visa advice."]
   ],
-  "partnerNote": "You'll continue to our insurance partner's website. Check the cover, exclusions and policy terms there before you buy. For insurance questions, contact the partner or insurer directly."
+  "partnerNote": "You'll continue to our insurance partner's website. Check the cover, exclusions and policy terms there before you buy. For insurance questions, contact the partner or insurer directly.",
+  "heroImage": {"file": "187087_5e10c6d559e94568b22c8404a2fedb65-mv2.webp", "alt": "A smiling student with books and a backpack by Sydney Harbour"}
 }
