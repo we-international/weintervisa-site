@@ -170,28 +170,8 @@ faq_body, faq_ld = faq_page.render("en", VISA_NOTE)
 
 about_body = about_page.about()
 
-privacy_body = f"""<section class="wrap narrow">
-<h1>Privacy notice</h1>
-<p class="lead">How We International Education &amp; Visa Pty Ltd handles the information you give us. Questions: <a href="mailto:info@weintervisa.com?subject=Privacy">info@weintervisa.com</a>.</p>
-<h2>What we collect</h2>
-<p>Only what you choose to send: for example your name, email or phone / LINE ID, where you are, what you want to study and your message.
-Please do not send passport numbers, identity or money documents in a general message. If we need them, we give you a secure way to share them.</p>
-<h2>Why we use it</h2>
-<p>To reply to you and to help with the study service you asked for. If you tick the news box, we may also email you course news. You can stop this at any time.</p>
-<h2>Where it is kept</h2>
-<p>Messages from our website forms and chat go into our own customer system, GetWec, which stores data on servers in Sydney, Australia.
-Access is limited to our team, by role. Our email is provided by Google Workspace.</p>
-<h2>AI assistant</h2>
-<p>Our website chat assistant is an AI. It answers general questions from information our team has approved, and passes your details to our team when you ask it to. It does not give visa advice.</p>
-<h2>Sharing</h2>
-<p>We share your details with a school, or with a registered migration agent for a referral, only when it is needed for the service you asked for and you agree.</p>
-<h2>No tracking</h2>
-<p>This website does not use cookies, analytics or advertising trackers.</p>
-<h2>See or correct your information</h2>
-<p>Email <a href="mailto:info@weintervisa.com?subject=Privacy">info@weintervisa.com</a> to see your information, ask for a correction or deletion, or raise a privacy concern.
-If you are not happy with our reply, you can contact the Office of the Australian Information Commissioner (OAIC).</p>
-<p class="hint">Last updated: 20 November 2026.</p>
-</section>"""
+import privacy_page  # noqa: E402 — Wix layout + updated facts (3 Dec 2026)
+privacy_body = privacy_page.render("en")
 
 CONTENT_PAGES = {
     "about-we-international": ("About We International | Student first",
@@ -216,7 +196,7 @@ CONTENT_PAGES = {
         "Schools, colleges and student service providers can talk to We International about working together.", partners_body),
     "frequently-asked-questions": ("FAQs | We International",
         "Answers about study, Working Holiday courses, nursing, homestay, health cover (OSHC) and working with We International in Australia.", faq_body),
-    "privacy-policy": ("Privacy notice | We International",
+    "privacy-policy": ("Privacy Policy | We International",
         "How We International Education & Visa Pty Ltd collects, uses and protects your information.", privacy_body),
 }
 CONTENT_PAGES.update(schools.PAGES)

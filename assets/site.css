@@ -460,3 +460,17 @@ h2 { font-weight: 700; }
 .path > a { color: #16538a; }
 .btn { min-height: 50px; padding: 12px 22px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn.ghost { padding: 12px 22px; }
+/* privacy policy: captured Wix page CSS (review/compare-46993047835 text/privacy-policy.css): pale page, white cards, pale-blue notice */
+.pp { padding-top: 30px; }
+.pp h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; margin: 12px 0; }
+.pp .lead { font-size: 18px; max-width: 690px; color: var(--ink); }
+.pp-meta { font-size: 14px; color: #52677b; }
+.pp-summary, .pp-card { padding: 24px; border-radius: 16px; background: #fff; border: 1px solid #d5e2ec; margin: 18px 0; }
+.pp-summary { background: #eaf3fb; }
+.pp-summary h2, .pp-card h2 { font-size: 21px; line-height: 1.35; margin-top: 0; }
+.pp-small { font-size: 14px; color: #52677b; }
+.pp-jump { display: flex; gap: 10px 20px; flex-wrap: wrap; margin: 22px 0 6px; font-size: 15px; }
+.pp-jump a { color: #12598d; text-underline-offset: 3px; padding: 6px 0; }
+.pp-card ul { padding-left: 22px; } .pp-card li { margin: 6px 0; }
+.pp-card { scroll-margin-top: 90px; }
+@media (max-width: 480px) { .pp-summary, .pp-card { padding: 19px; } .pp .lead { font-size: 17px; } .pp-card h2 { font-size: 20px; } }
