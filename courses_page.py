@@ -82,6 +82,38 @@ def course_card(c, th=False):
             f'<p><a class="btn" href="{pre}/charter-application">{e(ask)}</a> <a href="{pre}/contact-us">{e(comp)}</a></p></details>')
 
 
+def two_ways(th, kicker, h1, lead, p_total, p_levels, find_btn, apply_href, apply_txt, degrees_btn, tw, tw_p,
+             not_sure, maya, chips, in_mind, kenji, group_nav, contact, compare_btn):
+    """Hero + "Two ways to start" as on the live Wix /courses (captured 3 Dec 2026, review/compare-47009946975):
+    two columns with the classroom photo on the right; two cards side by side, Maya (pale red) and Kenji (pale blue),
+    each with its round avatar (cropped from the Wix guide picture, assets/img/*-avatar.webp)."""
+    im = IMAGES["classroom"]
+    alt = "นักเรียนต่างชาติเรียนด้วยกันในห้องเรียน (ภาพประกอบ)" if th else im["alt"]
+    photo = (f'<img class="hero-img" src="/assets/img/{e(im["file"])}" alt="{e(alt)}" width="1536" height="1024" '
+             f'style="max-width:100%;height:auto" fetchpriority="high" decoding="async">')
+    av = lambda n: f'<img class="avatar" src="/assets/img/{n}-avatar.webp" alt="" width="64" height="64">'
+    return f"""<section class="hero home-hero"><div class="wrap hero-grid"><div>
+<p class="kicker">{kicker}</p>
+<h1>{h1}</h1>
+<p class="lead">{lead}</p>
+<ul class="pills"><li>{icon("book")}{p_total}</li><li>{icon("cap")}{p_levels}</li></ul>
+<p class="actions"><a class="btn" href="#interests">{find_btn}</a> <a class="btn ghost apply" href="{apply_href}">{apply_txt}</a></p>
+<p class="small"><a href="#{slug("Degrees & Research")}">{degrees_btn} →</a></p>
+</div><div>{photo}</div></div></section>
+<section class="wrap" id="interests">
+<h2 class="ways-h">{tw}</h2>
+<p class="ways-p">{tw_p}</p>
+<div class="ways">
+<div class="way maya"><div class="way-head">{av("maya")}<div><h3>{not_sure}</h3><p>{maya}</p></div></div>
+<ul class="finder">{chips}</ul></div>
+<div class="way kenji"><div class="way-head">{av("kenji")}<div><h3>{in_mind}</h3><p>{kenji}</p></div></div>
+<p class="way-links">{group_nav}</p>
+<p><a class="btn ghost" href="{contact}">{compare_btn}</a></p></div>
+</div>
+</section>
+"""
+
+
 def render(study_areas_html, schools_link="", th=False):
     U = TH["ui"]
     pre = "/th" if th else ""
@@ -132,24 +164,9 @@ def render(study_areas_html, schools_link="", th=False):
                       f'<span class="small">· {cnt} · {e(bl)}</span></summary><ul class="list">{links}</ul></details>')
     total = len(COURSES)
     if th:
-        top = f"""<section class="hero home-hero"><div class="wrap">
-<p class="kicker">{U["kicker"]}</p>
-<h1>{U["h1"]}</h1>
-<p class="lead">{U["lead"]}</p>
-<ul class="points"><li>{icon("book")}{U["points_total"].format(n=total)}</li><li>{icon("cap")}{U["points_levels"]}</li></ul>
-<p class="actions"><a class="btn" href="#interests">{U["find_btn"]}</a> <a class="btn ghost apply" href="/th/charter-application">สมัครเรียนเลย</a></p>
-<p class="small"><a href="#{slug("Degrees & Research")}">{U["degrees_btn"]} →</a></p>
-</div></section>
-<section class="wrap" id="interests">
-<p class="kicker">{U["two_ways"]}</p>
-<h2>{U["not_sure"]}</h2>
-<p class="bubble">{U["maya"]}</p>
-<ul class="finder">{chips}</ul>
-<h2>{U["in_mind"]}</h2>
-<p class="bubble alt">{U["kenji"]}</p>
-<p>{group_nav}</p>
-<p><a class="btn ghost" href="/th/contact-us">{U["compare_btn"]}</a></p>
-</section>
+        top = two_ways(True, U["kicker"], U["h1"], U["lead"], U["points_total"].format(n=total), U["points_levels"],
+                       U["find_btn"], "/th/charter-application", "สมัครเรียนเลย", U["degrees_btn"], U["two_ways"], U["two_ways_p"],
+                       U["not_sure"], U["maya"], chips, U["in_mind"], U["kenji"], group_nav, "/th/contact-us", U["compare_btn"]) + f"""
 <section class="wrap narrow" id="cities">
 <p class="kicker">{U["pick_city"]}</p>
 <h2>{U["cities_h2"]}</h2>
@@ -161,24 +178,14 @@ def render(study_areas_html, schools_link="", th=False):
 <div class="cta"><p>{U["nurse_q"]}</p><span class="small">{U["nurse_p"]}</span><br>
 <a class="btn" href="/th/courses/nursing-pathways-australia">{U["nurse_btn"]}</a></div>"""
     else:
-        top = f"""<section class="hero home-hero"><div class="wrap">
-<p class="kicker">Explore your next chapter</p>
-<h1>Find a course. Picture your future.</h1>
-<p class="lead">Explore what you will learn, who each course suits and where it could take you. Start with your interests — we will help with the details.</p>
-<ul class="points"><li>{icon("book")}{total} courses to explore</li><li>{icon("cap")}Certificates to postgraduate study</li></ul>
-<p class="actions"><a class="btn" href="#interests">Find my course ↓</a> <a class="btn ghost apply" href="/charter-application">Apply now</a></p>
-<p class="small"><a href="#{slug("Degrees & Research")}">Explore degrees →</a></p>
-</div></section>
-<section class="wrap" id="interests">
-<p class="kicker">Two ways to start</p>
-<h2>Not sure what to study yet?</h2>
-<p class="bubble"><strong>Maya:</strong> Tap what you enjoy. I'll take you to matching courses.</p>
-<ul class="finder">{chips}</ul>
-<h2>Already have a course in mind?</h2>
-<p class="bubble alt"><strong>Kenji:</strong> Jump to its study area below, or tell us the course name or code and we'll compare colleges for you.</p>
-<p>{group_nav}</p>
-<p><a class="btn ghost" href="/contact-us">Ask us to compare colleges for you →</a></p>
-</section>
+        top = two_ways(False, "Explore your next chapter", "Find a course. Picture your future.",
+                       "Explore what you will learn, who each course suits and where it could take you. Start with your interests — we will help with the details.",
+                       f"{total} courses to explore", "Certificates to postgraduate study", "Find my course ↓", "/charter-application", "Apply now",
+                       "Explore degrees", "Two ways to start", "Pick the one that sounds like you. You can change your mind any time.",
+                       "Not sure what to study yet?", "<strong>Maya:</strong> Tap what you enjoy. I'll take you to matching courses.", chips,
+                       "Already have a course in mind?",
+                       "<strong>Kenji:</strong> Jump to its study area below, or tell us the course name or code and we'll compare colleges for you.",
+                       group_nav, "/contact-us", "Ask us to compare colleges for you →") + f"""
 <section class="wrap narrow" id="cities">
 <p class="kicker">Pick a city</p>
 <h2>Each city feels different</h2>

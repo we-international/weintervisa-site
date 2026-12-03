@@ -474,3 +474,22 @@ h2 { font-weight: 700; }
 .pp-card ul { padding-left: 22px; } .pp-card li { margin: 6px 0; }
 .pp-card { scroll-margin-top: 90px; }
 @media (max-width: 480px) { .pp-summary, .pp-card { padding: 19px; } .pp .lead { font-size: 17px; } .pp-card h2 { font-size: 20px; } }
+/* /courses hero + "Two ways to start": captured Wix CSS (review/compare-47009946975 text/courses.css: .wei-paths, .wei-path.a/.b, .wei-who, .chip) */
+.pills { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pills li { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #d6e2eb; background: #fff; border-radius: 30px; padding: 6px 13px; font-size: 14px; color: var(--brand); }
+.pills .ico { width: 18px; height: 18px; flex: 0 0 18px; margin: 0; }
+.ways-h { margin-bottom: 4px; }
+.ways-p { color: var(--muted); margin: 0 0 22px; max-width: 680px; }
+.ways { display: grid; gap: 18px; grid-template-columns: 1fr; }
+.way { border: 2px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: 0 10px 26px rgba(14,62,106,.07); min-width: 0; }
+.way.maya { background: linear-gradient(#fff4f4, #fff); }
+.way.kenji { background: linear-gradient(#eef6ff, #fff); }
+.way-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.way-head h3 { font-size: 20px; line-height: 1.2; margin: 0 0 4px; }
+.way-head p { color: var(--muted); font-size: 15px; margin: 0; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.2); flex: 0 0 64px; }
+.way-links { line-height: 2; }
+@media (min-width: 900px) { .ways { grid-template-columns: 1fr 1fr; } }
+.way .finder { display: flex; flex-wrap: wrap; gap: 8px; }
+.way .finder a { min-height: 44px; padding: 8px 14px; border: 1.5px solid #c9d7e3; border-radius: 999px; background: #fff; color: var(--brand); font-size: 15px; gap: 8px; }
+.way .finder a .ico { width: 18px; height: 18px; }
