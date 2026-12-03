@@ -51,5 +51,6 @@
     ["Who do I contact once I'm placed?", "Your host and your local AHN office in business hours, and AHN's 24/7 emergency line any time. You can also contact us, because AHN knows you applied through us."]
   ],
   "faqNote": "Information from AHN's website (homestaynetwork.org), checked 26 October 2026. AHN sets its own prices, terms and policies — please read them on AHN's site before you pay.",
-  "characters": "Maya and Kenji are fictional, AI-generated characters."
+  "characters": "Maya and Kenji are fictional, AI-generated characters.",
+  "heroImage": {"file": "187087_7afe18a8a129459384ee9d30d80c5970-mv2.webp", "alt": "Maya the quokka and Kenji the koala arrive with their suitcases at a host family's brick house"}
 }

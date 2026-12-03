@@ -7,6 +7,8 @@ import html
 import json
 from pathlib import Path
 
+from home_page import img
+
 ROOT = Path(__file__).resolve().parent
 e = html.escape
 OS = json.loads((ROOT / "content/oshc.json").read_text())
@@ -37,17 +39,20 @@ def render(d=None):
     types = "".join(f"<li><strong>{e(t)}</strong> — {e(b)}</li>" for t, b in d["types"])
     other = "".join(f'<li class="path"><h3>{e(t)}</h3><p>{e(b)}</p><a href="{e(u)}"{OUT}>{e(l)} ↗</a></li>' for t, b, l, u in d["other"])
     faq = "".join(f'<details class="faq"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in d["faq"])
-    return f"""<section class="hero home-hero"><div class="wrap">
+    # Hero in the live Wix layout (3 Dec 2026, review/compare-47009946975): text left, the harbour photo right,
+    # the three steps as one white card strip just under it (Wix .wei-steps).
+    photo = img(d.get("heroImage") or OS["heroImage"], "hero-img", lazy=False, w=1200, h=800)
+    return f"""<section class="hero home-hero"><div class="wrap hero-grid"><div>
 <p class="kicker">{e(d["kicker"])}</p>
 <h1>{e(d["h1"])}</h1>
 <p class="lead">{e(d["lead"])}</p>
 <p class="actions"><a class="btn" href="{p}"{OUT}>{e(L["explore"])} ↗</a> <a class="btn ghost" href="#options">{e(L["compare"])}</a></p>
 <p class="small">{e(L["cont"])}</p>
-</div></section>
+</div>{f'<div>{photo}</div>' if photo else ""}</div></section>
 <section class="wrap">
 <p class="kicker">{e(L["howK"])}</p>
 <h2>{e(L["howH"])}</h2>
-<ol class="flow flow3">{steps}</ol>
+<ol class="flow flow3 step-strip">{steps}</ol>
 </section>
 <section class="wrap" id="options">
 <p class="kicker">{e(L["provK"])}</p>

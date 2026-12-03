@@ -19,6 +19,7 @@ e = html.escape
 import thai_content
 import thai_more
 import group_pages
+from group_pages import icon
 import whv_page
 import already_page
 import compare_page
@@ -96,30 +97,26 @@ contact_form = f"""<form class="lead" data-lead-form="enquiry" novalidate>
 BOOK_TH = "https://getwec.pages.dev/book/?lang=th"  # GetWec booking page in Thai (replaces Wix /schedule)
 
 # Same sections as the English /contact-us (rebuilt 22 Nov 2026), in Thai
-contact_body = f"""<section class="hero home-hero"><div class="wrap">
+contact_body = f"""<section class="hero home-hero contact-hero"><div class="wrap hero-grid contact-grid"><div>
 <p class="kicker">ติดต่อทีมงาน</p>
 <h1>มาคุยเรื่องบทต่อไปของคุณกัน</h1>
 <p class="lead">เริ่มจากคำถามก็ได้ บอกเราว่าอยากเรียนอะไร ตอนนี้อยู่ที่ไหน และสะดวกคุยภาษาไหน (ไทยหรืออังกฤษ)</p>
-<p class="actions"><a class="btn" href="#enquiry">ส่งคำถาม ↓</a> <a class="btn ghost" href="{BOOK_TH}">นัดเวลาคุย</a></p>
-</div></section>
-<section class="wrap">
-<h2>ช่องทางติดต่อเรา</h2>
-<ul class="paths">
-<li class="path"><h3>ส่งข้อความ</h3><p>ใช้ฟอร์มในหน้านี้ เขียนเป็นภาษาไทยหรืออังกฤษก็ได้</p><a href="#enquiry">ไปที่ฟอร์ม ↓</a></li>
-<li class="path"><h3>แชทผ่าน Messenger</h3><p>ส่งข้อความหาเพจ Facebook ของเรา</p><a href="https://m.me/113772648238480" target="_blank" rel="noopener">เปิด Messenger ↗</a></li>
-<li class="path"><h3>เริ่มทางอีเมล</h3><p>เขียนหาเราได้ทุกเมื่อ</p><a href="mailto:info@weintervisa.com">info@weintervisa.com</a></li>
-<li class="path"><h3>นัดเวลาคุย</h3><p>เลือกหัวข้อ วิธีคุย (โทรศัพท์ วิดีโอ LINE หรืออีเมล) และวันที่สะดวก แล้วเราจะยืนยันเวลากับคุณ</p><a href="{BOOK_TH}">นัดเวลาคุย →</a></li>
+<p class="actions"><a class="btn" href="#enquiry">ส่งคำถาม ↓</a> <a class="btn btn-fb" href="https://m.me/113772648238480" target="_blank" rel="noopener">แชทผ่าน Messenger ↗</a></p>
+<ul class="reach">
+<li><span class="reach-ico">{icon("chat")}</span><div><h2>แชทผ่าน Messenger</h2><a href="https://m.me/113772648238480" target="_blank" rel="noopener">ส่งข้อความหาเพจ Facebook ของเรา ↗</a></div></li>
+<li><span class="reach-ico">{icon("mail")}</span><div><h2>เริ่มทางอีเมล</h2><a href="mailto:info@weintervisa.com">info@weintervisa.com</a></div></li>
+<li><span class="reach-ico">{icon("calendar")}</span><div><h2>นัดเวลาคุย</h2><p>เลือกหัวข้อ วิธีคุย (โทรศัพท์ วิดีโอ LINE หรืออีเมล) และวันที่สะดวก แล้วเราจะยืนยันเวลากับคุณ</p><a href="{BOOK_TH}">นัดเวลาคุย →</a></div></li>
+<li><span class="reach-ico">{icon("globe")}</span><div><h2>ออนไลน์ ไม่ว่าคุณอยู่ที่ไหน</h2><p>เราจะยืนยันช่องทางติดต่อกับเวลานัดกับคุณ Mia ผู้ช่วย AI ของเราคุยได้หลายภาษา ทีมงานของเราพูดภาษาไทยและอังกฤษ คำตอบจากทีมงานจึงเป็นภาษาไทยหรืออังกฤษ</p></div></li>
 </ul>
-<p><strong>ออนไลน์ ไม่ว่าคุณอยู่ที่ไหน</strong> เราทำงานออนไลน์ และจะยืนยันช่องทางติดต่อกับเวลานัดกับคุณ
-Mia ผู้ช่วย AI ของเราคุยได้หลายภาษา ทีมงานของเราพูดภาษาไทยและอังกฤษ คำตอบจากทีมงานจึงเป็นภาษาไทยหรืออังกฤษ</p>
-</section>
-<section class="wrap narrow" id="enquiry">
-<p class="kicker">คุยกับทีมงาน</p>
-<p>เล่าแผนของคุณให้เราฟัง กรุณาอย่าแนบพาสปอร์ต รายการเดินบัญชี หรือเอกสารวีซ่า เพราะนี่คือการสอบถามเรื่องเรียนหรือบริการ ไม่ใช่การยื่นวีซ่า
-ข้อความจะถูกส่งเมื่อคุณกดส่งฟอร์มและเห็นข้อความยืนยันเท่านั้น อ่าน<a href="/th/privacy-policy">นโยบายความเป็นส่วนตัว</a>ว่าเราดูแลข้อมูลของคุณอย่างไร</p>
+<p class="small">กรุณาอย่าส่งพาสปอร์ต รายการเดินบัญชี หรือเอกสารวีซ่าผ่านการสอบถามทั่วไป</p>
+</div>
+<div class="form-card" id="enquiry">
+<p class="chip">คุยกับทีมงาน</p>
+<h2>เล่าแผนของคุณให้เราฟัง</h2>
+<p>เขียนเป็นภาษาไทยหรืออังกฤษก็ได้ นี่คือการสอบถามเรื่องเรียนหรือบริการ ไม่ใช่การยื่นวีซ่า ข้อความจะถูกส่งเมื่อคุณกดส่งฟอร์มและเห็นข้อความยืนยันเท่านั้น อ่าน<a href="/th/privacy-policy">นโยบายความเป็นส่วนตัว</a>ว่าเราดูแลข้อมูลของคุณอย่างไร</p>
 {contact_form}
 {VISA_NOTE_TH}
-</section>
+</div></div></section>
 <section class="wrap">
 <h2>เลือกจุดเริ่มต้น</h2>
 <ul class="paths">
