@@ -7,7 +7,7 @@ import html
 import json
 from pathlib import Path
 
-from home_page import img, ext
+from home_page import img, ext, lead
 from group_pages import icon
 
 ROOT = Path(__file__).resolve().parent
@@ -48,7 +48,7 @@ def render(d=None):
     d = d or FT
     L = {**UI_EN, **d.get("ui", {})}
     c_ = L["contact"]
-    points = "".join(f'<li>{icon(i)}{e(t)}</li>' for i, t in d["points"])
+    points = "".join(f'<li>{icon(i)}<span class="pt">{lead(t)}</span></li>' for i, t in d["points"])
     finder = "".join(f'<li><a href="{e(h)}">{icon(i)}{e(t)}</a></li>' for i, t, h in d["finder"])
     steps = "".join(f"<li><strong>{e(t)}</strong><span>{b}</span></li>" for t, b in d["steps"])
     # Readability (28 Nov 2026): each course folds (code + title + who it suits in the summary); the photo shows on
