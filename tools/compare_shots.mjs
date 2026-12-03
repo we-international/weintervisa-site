@@ -74,9 +74,27 @@ async function measureOn(page, url, size, w) {
   // team can rebuild the page from what visitors really see (CMS drafts are older than the live page).
   const frameText = [];
   let frameHtml = "";
+  // images and markup of EVERY frame: a page can keep its hero in a small embed next to a bigger
+  // frame (the /blog hero with Coco, Wally and Ellie sits in its own embed, so only the main
+  // frame's 2 images were kept before 3 Dec 2026)
+  const allImgs = new Set();
+  const otherFrames = [];
+  const imgOf = () => {
+    const out = new Set([...document.images].map(i => i.currentSrc || i.src));
+    for (const el of document.querySelectorAll("*")) {
+      const b = getComputedStyle(el).backgroundImage;
+      for (const m of b.matchAll(/url\(["']?([^"')]+)["']?\)/g)) out.add(m[1]);
+    }
+    return [...out].filter(u => /^https:\/\/static\.wixstatic\.com\//.test(u));
+  };
   for (const f of page.frames()) {
     const t = await f.evaluate(() => document.body ? document.body.innerText : "").catch(() => "");
     if (t && t.trim()) frameText.push(t.trim());
+    for (const u of await f.evaluate(imgOf).catch(() => [])) allImgs.add(u);
+    if (t && t.trim() && f !== page.mainFrame()) {
+      const h = await f.evaluate(() => document.body.outerHTML).catch(() => "");
+      if (h) otherFrames.push(`<!-- frame ${f.url().slice(0, 200)} -->\n` + h.replace(/<script[\s\S]*?<\/script>/gi, ""));
+    }
     // keep the markup of the frame with the most text (links, image sources, headings) for the rebuild
     if (t && t.length > (frameHtml.textLen || 0)) {
       const h = await f.evaluate(() => document.body.outerHTML).catch(() => "");
@@ -102,7 +120,7 @@ async function measureOn(page, url, size, w) {
   const img = await page.screenshot({ type: "jpeg", quality: 55, clip: { x: 0, y: 0, width: w,
     height: Math.min(MAXH[size], m.height) } }).catch(() => null);
   return { status, loadMs, ...m, img, frameText, frameHtml: String(frameHtml), frameJs: frameHtml.js || "",
-    frameCss: frameHtml.css || "", frameImgs: frameHtml.imgs || [] };
+    frameCss: frameHtml.css || "", frameImgs: [...new Set([...(frameHtml.imgs || []), ...allImgs])], otherFrames };
 }
 
 const name0 = p => p === "/" ? "home" : p.slice(1).replace(/\//g, "_");
@@ -111,18 +129,19 @@ const report = [];
 for (const [size, opts] of Object.entries(sizes)) {
   const ctx = await browser.newContext(opts);
   for (const p of pages) {
-    const { img: liveImg, frameText: liveText, frameHtml: liveHtml, frameJs: liveJs, frameCss: liveCss, frameImgs: liveImgs, ...live } = await measure(ctx, LIVE + p, size, opts.viewport.width);
+    const { img: liveImg, frameText: liveText, frameHtml: liveHtml, frameJs: liveJs, frameCss: liveCss, frameImgs: liveImgs, otherFrames: liveFrames, ...live } = await measure(ctx, LIVE + p, size, opts.viewport.width);
     if (size === "phone" && liveText && liveText.length) {
       fs.mkdirSync(path.join(out, "text"), { recursive: true });
       if (liveHtml) fs.writeFileSync(path.join(out, "text", name0(p) + ".html"), liveHtml.replace(/<script[\s\S]*?<\/script>/gi, "") + "\n");
       if (liveJs && liveJs.length > 200) fs.writeFileSync(path.join(out, "text", name0(p) + ".inline.js.txt"), liveJs + "\n");
       fs.writeFileSync(path.join(out, "text", name0(p) + ".txt"), liveText.join("\n\n----- frame -----\n\n") + "\n");
+      if (liveFrames && liveFrames.length) fs.writeFileSync(path.join(out, "text", name0(p) + ".frames.html"), liveFrames.join("\n\n") + "\n");
       if (liveCss) fs.writeFileSync(path.join(out, "text", name0(p) + ".css"), liveCss + "\n");
       // page images (not blog posts), max 40 per page, saved once as wix-img/<media name>
       if (!p.startsWith("/post/")) {
         fs.mkdirSync(path.join(out, "wix-img"), { recursive: true });
         const list = [];
-        for (const u of liveImgs.slice(0, 40)) {
+        for (const u of liveImgs.slice(0, 60)) {
           const base = (u.split("/media/")[1] || "").split("/")[0].replace(/~/g, "-");
           if (!/^[\w.-]+\.(png|jpe?g|webp|gif|svg)$/i.test(base)) continue;
           list.push({ url: u, file: base });
@@ -136,7 +155,7 @@ for (const [size, opts] of Object.entries(sizes)) {
       }
     }
     await new Promise(r => setTimeout(r, 6000)); // go slowly on the live site
-    const { img: newImg, frameText: _nt, frameHtml: _nh, frameJs: _nj, ...neu } = await measure(ctx, NEW + p, size, opts.viewport.width);
+    const { img: newImg, frameText: _nt, frameHtml: _nh, frameJs: _nj, otherFrames: _nf, ...neu } = await measure(ctx, NEW + p, size, opts.viewport.width);
     const name = (p === "/" ? "home" : p.slice(1).replace(/\//g, "_")) + "-" + size + ".jpg";
     const b64 = b => b ? `data:image/jpeg;base64,${b.toString("base64")}` : "";
     const w = opts.viewport.width;

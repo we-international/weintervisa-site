@@ -235,8 +235,8 @@ def build():
         f'<details class="group-fold"><summary><h3 id="{c["slug"]}">{esc(c["label"])} ({len(cat_items(c))})</h3></summary>'
         f'{row_list(cat_items(c))}<p><a href="/blog/categories/{c["slug"]}">Open the {esc(c["label"])} page</a></p></details>'
         for c in blog_cats)
-    write("blog.html", page("Blog | We International", f'<section class="wrap"><h1>Blog</h1>'
-          f'<p class="lead">Plain-English guides on courses, working holidays and life in Australia.</p>'
+    import blog_hero
+    write("blog.html", page("Blog | We International", blog_hero.render("en") + f'<section class="wrap">'
           f'{cat_nav()}<h2>Latest posts</h2><ul class="cards">{card_list(posts[:LATEST])}</ul>'
           f'<h2 id="all-posts">All {len(posts)} posts by topic</h2>{folds}</section>'
           f'<script src="/assets/reveal.js" defer></script>', path="/blog",

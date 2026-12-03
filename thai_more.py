@@ -141,8 +141,9 @@ def blog_body(posts, fmt_date, cats=()):
         folds += (f'<details class="group-fold"><summary><h3 id="{c["slug"]}">{BLOG_CAT_TH[c["slug"]]} ({len(items)})</h3></summary>'
                   f'<ul class="post-rows">{rows}</ul></details>')
     rest = f'<h2 id="all-posts">บทความทั้งหมด {len(posts)} เรื่อง ตามหัวข้อ</h2>{folds}' if folds else ""
-    return f"""<section class="wrap"><h1>บทความ</h1>
-<p class="lead">คู่มือเรื่องคอร์สเรียน Working Holiday และชีวิตในออสเตรเลีย ตอนนี้บทความเป็นภาษาอังกฤษ มีคำถามเป็นภาษาไทย ส่งมาถามทีมงานได้เลย</p>
+    import blog_hero
+    return blog_hero.render("th") + f"""<section class="wrap">
+<p class="small">มีคำถามเป็นภาษาไทย ส่งมาถามทีมงานได้เลย</p>
 <h2>บทความล่าสุด</h2>
 <ul class="cards">{cards}</ul>
 {rest}

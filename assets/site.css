@@ -567,3 +567,24 @@ h2 { font-weight: 700; }
   .faq-nav ul::after { content: ""; display: block; width: 56px; height: 2px; background: #ED1C24; margin-top: 10px; }
 }
 .apply-anchor { scroll-margin-top: 90px; }
+
+/* /blog hero in the live Wix layout (3 Dec 2026): pale blue wash, cast in a rounded blue card,
+   Coco's bubble, 4 pastel topic cards with a round guide face. */
+.blog-hero { background: linear-gradient(180deg, #eaf3fb 0%, #f7fafd 100%); }
+.blog-hero .wrap { padding-top: 32px; padding-bottom: 28px; }
+.blog-hero .bubble { background: #fff; box-shadow: 0 6px 18px rgba(14,62,106,.10); }
+.blog-cast img { display: block; width: 100%; height: auto; border-radius: 18px; background: #a9cdee; }
+.bcats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.bcat { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 12px; border: 1px solid var(--line);
+  border-radius: 16px; background: #f1f7fd; color: var(--ink); text-decoration: none; }
+.bcat:hover, .bcat:focus-visible { border-color: var(--brand); }
+.bcat img { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.bcat b { display: block; font-size: 15px; color: var(--brand); }
+.bcat b + span { font-size: 13px; color: var(--muted); }
+.bcat.course { background: #fdf0f0; } .bcat.money { background: #fdf8ec; } .bcat.life { background: #eef8f6; }
+@media (min-width: 900px) {
+  .bcats { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .bcat img { flex-basis: 58px; width: 58px; height: 58px; }
+}
+.blog-hero h1 .hl { white-space: nowrap; } /* keep "made simple." / Thai "เข้าใจง่าย" on one line */
+@media (max-width: 480px) { .bcat { padding: 10px; gap: 10px; } .bcat img { flex-basis: 40px; width: 40px; height: 40px; } }
