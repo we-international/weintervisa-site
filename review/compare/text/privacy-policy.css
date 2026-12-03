@@ -1,0 +1,71 @@
+:root { color-scheme: light; --navy: #143f65; --red: #d91c36; --ink: #24384a; --pale: #edf6fc; }
+* { box-sizing: border-box; }
+body { margin: 0px; font: 16px / 1.7 Arial, sans-serif; color: var(--ink); background: rgb(247, 250, 252); }
+a { color: rgb(18, 89, 141); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+header, main, footer { max-width: 900px; margin: auto; padding: 24px; }
+header { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid rgb(213, 226, 236); }
+.brand { font-weight: 700; color: var(--navy); text-decoration: none; }
+.hero { padding: 30px 0px 18px; }
+h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; color: var(--navy); margin: 12px 0px; }
+h2 { font-size: 21px; line-height: 1.35; color: var(--navy); margin-top: 0px; }
+.eyebrow { font-size: 13px; letter-spacing: 0.08em; font-weight: 700; color: var(--red); }
+.lead { font-size: 18px; max-width: 690px; }
+.notice, .card { padding: 24px; border-radius: 16px; background: white; border: 1px solid rgb(213, 226, 236); margin: 18px 0px; }
+.notice { background: var(--pale); }
+.draft { padding: 12px 24px; background: rgb(255, 242, 204); color: rgb(85, 68, 0); text-align: center; font-size: 14px; }
+.meta { font-size: 14px; color: rgb(82, 103, 123); }
+nav { display: flex; gap: 10px 20px; flex-wrap: wrap; }
+section { scroll-margin-top: 20px; }
+li { margin: 8px 0px; }
+.contact { display: inline-block; background: var(--navy); color: white; border-radius: 9px; padding: 11px 17px; text-decoration: none; }
+footer { font-size: 14px; border-top: 1px solid rgb(213, 226, 236); }
+summary { cursor: pointer; font-weight: bold; color: var(--navy); }
+@media (max-width: 550px) {
+  header, main, footer { padding: 18px; }
+  .card, .notice { padding: 19px; }
+  .lead { font-size: 17px; }
+  h2 { font-size: 20px; }
+}
+
+@media (max-width: 480px) {
+  html { zoom: 0.68; }
+}
+.weh { background: rgb(255, 255, 255); border-bottom: 1px solid rgb(215, 225, 234); position: relative; z-index: 50; font: 15px / 1.4 Arial, Helvetica, sans-serif; color: rgb(20, 33, 46); text-align: left; }
+.weh * { box-sizing: border-box; }
+.weh-in { max-width: 1240px; margin: 0px auto; padding: 8px 20px; display: flex; align-items: center; gap: 16px; min-height: 72px; }
+.weh-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: rgb(14, 62, 106); margin-right: auto; flex: 0 0 auto; }
+.weh-brand img { width: 52px; height: 43px; object-fit: contain; display: block; overflow: hidden; }
+.weh-brand strong { display: flex; flex-direction: column; font-size: 15px; line-height: 1.15; }
+.weh-brand small { font-size: 11px; font-weight: 400; color: rgb(74, 90, 106); }
+.weh-nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
+.weh a { color: rgb(20, 33, 46); text-decoration: none; }
+.weh-nav > a, .weh-more > summary { padding: 6px 0px; border-bottom: 2px solid transparent; white-space: nowrap; }
+.weh-nav > a:hover, .weh-more > summary:hover { color: rgb(14, 62, 106); border-bottom-color: rgb(215, 225, 234); }
+.weh a[aria-current="page"], .weh-more.is-cur > summary { color: rgb(14, 62, 106); font-weight: 700; border-bottom-color: rgb(237, 28, 36); }
+.weh-more { position: relative; border: 0px !important; background: none !important; padding: 0px !important; margin: 0px !important; box-shadow: none !important; border-radius: 0px !important; }
+.weh-nav { margin: 0px; padding: 0px; background: none; }
+.weh-more > summary { list-style: none; cursor: pointer; border-width: 0px 0px 2px; border-top-style: initial; border-right-style: initial; border-left-style: initial; border-top-color: initial; border-right-color: initial; border-left-color: initial; border-image: initial; border-bottom-style: solid; border-bottom-color: transparent; color: rgb(20, 33, 46); display: block; min-height: 0px; background: none !important; border-radius: 0px !important; box-shadow: none !important; margin: 0px !important; padding: 6px 0px !important; font: inherit !important; }
+.weh-more > summary::before { content: none !important; display: none !important; }
+.weh-more > summary::-webkit-details-marker { display: none; }
+.weh-more > summary::after { font-size: 12px; color: inherit; content: " ▾" !important; position: static !important; display: inline !important; transform: none !important; background: none !important; border: 0px !important; width: auto !important; height: auto !important; margin: 0px !important; }
+.weh-drop { position: absolute; right: 0px; top: calc(100% + 8px); background: rgb(255, 255, 255); border: 1px solid rgb(215, 225, 234); border-radius: 12px; box-shadow: rgba(14, 62, 106, 0.14) 0px 12px 30px; padding: 8px; min-width: 220px; display: flex; flex-direction: column; }
+.weh-drop a { padding: 10px 12px; border-radius: 8px; }
+.weh-drop a:hover { background: rgb(243, 247, 251); }
+.weh-cta { flex: 0 0 auto; background: rgb(237, 28, 36); padding: 10px 18px; border-radius: 999px; font-weight: 700; white-space: nowrap; color: rgb(255, 255, 255) !important; }
+.weh-cta:hover { background: rgb(195, 18, 26); }
+.weh-cta[aria-current="page"] { border: 0px; color: rgb(255, 255, 255); }
+.weh-toggle { display: none; font: inherit; min-height: 44px; padding: 8px 14px; border: 1px solid rgb(215, 225, 234); border-radius: 8px; background: rgb(255, 255, 255); color: rgb(14, 62, 106); cursor: pointer; }
+.weh-mob { display: none; }
+@media (max-width: 1100px) {
+  .weh-nav, .weh-cta { display: none; }
+  .weh-toggle { display: inline-flex; align-items: center; }
+  .weh[data-open="true"] .weh-mob { display: grid; }
+  .weh .weh-mob { grid-template-columns: 1fr 1fr; gap: 4px 12px; max-width: 1240px; margin: 0px auto; padding: 4px 20px 18px; }
+  .weh-mob a { padding: 11px 4px; font-size: 16px; border-bottom: 1px solid rgb(234, 241, 248); }
+  .weh-mob a[aria-current="page"] { color: rgb(14, 62, 106); font-weight: 700; border-bottom-color: rgb(234, 241, 248); box-shadow: rgb(237, 28, 36) 3px 0px 0px inset; padding-left: 10px; }
+  .weh .weh-mob a.weh-cta { display: block; grid-column: 1 / -1; text-align: center; margin-top: 8px; border: 0px; }
+}
+@media (max-width: 340px) {
+  .weh-mob { grid-template-columns: 1fr; }
+}
