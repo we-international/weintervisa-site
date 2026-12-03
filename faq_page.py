@@ -72,7 +72,7 @@ UI = {
     "en": {
         "h1": "Frequently asked questions", "kicker": "Help centre",
         "lead": "Clear answers about study, Working Holiday courses, nursing, homestay and health cover in Australia. Tap a question to open it.",
-        "jump": "Jump to a topic",
+        "jump": "Jump to a topic", "find": "Find an answer", "ask": "Ask a question",
         "names": {"start": "Getting started", "working-holiday": "Working Holiday courses", "nursing": "Nursing",
                   "homestay": "Homestay", "health-cover": "Health cover (OSHC)", "english": "English practice",
                   "partners": "For partners"},
@@ -91,7 +91,7 @@ UI = {
     "th": {
         "h1": "คำถามที่พบบ่อย", "kicker": "ศูนย์ช่วยเหลือ",
         "lead": "คำตอบชัดๆ เรื่องเรียนต่อ คอร์สสำหรับ Working Holiday พยาบาล โฮมสเตย์ และประกันสุขภาพในออสเตรเลีย แตะที่คำถามเพื่อเปิดอ่าน",
-        "jump": "ไปที่หัวข้อ",
+        "jump": "ไปที่หัวข้อ", "find": "หาคำตอบ", "ask": "ถามคำถาม",
         "names": {"start": "เริ่มต้น", "working-holiday": "คอร์สสำหรับ Working Holiday", "nursing": "พยาบาล",
                   "homestay": "โฮมสเตย์", "health-cover": "ประกันสุขภาพ (OSHC)", "english": "ฝึกภาษาอังกฤษ",
                   "partners": "สำหรับพาร์ตเนอร์"},
@@ -142,7 +142,6 @@ def _text(h):
 def render(lang="en", visa_note="", cta=None):
     ui = UI[lang]
     ts = topics(lang)
-    jump = "".join(f'<li><a href="#{a}">{e(n)} <span>{len(items)}</span></a></li>' for a, n, _, _, items in ts)
     blocks = []
     for a, n, intro, link, items in ts:
         qs = "".join(f'<details class="faq"><summary>{e(q)}</summary><p>{ans}</p></details>' for q, ans in items)
@@ -151,14 +150,18 @@ def render(lang="en", visa_note="", cta=None):
             f'<section class="faq-topic" id="{a}" aria-labelledby="{a}-h"><h2 id="{a}-h">{e(n)}</h2>'
             f'<p class="small">{e(intro)} · {e(ui["count"].format(n=len(items)))}</p>{qs}'
             f'<p class="faq-more"><a href="{link}">{e(more)} →</a> · <a href="#topics">{e(ui["top"])} ↑</a></p></section>')
-    body = (f'<section class="wrap narrow"><p class="kicker">{e(ui["kicker"])}</p><h1>{e(ui["h1"])}</h1>'
-            f'<p class="lead">{e(ui["lead"])}</p>'
-            f'<nav id="topics" aria-label="{e(ui["jump"])}"><p class="small"><strong>{e(ui["jump"])}</strong></p>'
-            f'<ul class="chips">{jump}</ul></nav>'
+    # Wix layout (3 Dec 2026, text/frequently-asked-questions.css): pale hero band, then two columns —
+    # "Find an answer" topic list + "Ask a question" on the left (sticky on desktop), questions with +/− on the right.
+    side = "".join(f'<li><a href="#{a}">{e(n)} <span>{len(items)}</span></a></li>' for a, n, _, _, items in ts)
+    body = (f'<section class="hero home-hero"><div class="wrap"><p class="kicker">{e(ui["kicker"])}</p><h1>{e(ui["h1"])}</h1>'
+            f'<p class="lead">{e(ui["lead"])}</p></div></section>'
+            f'<div class="wrap faq-grid"><nav id="topics" class="faq-nav" aria-label="{e(ui["jump"])}">'
+            f'<p class="faq-nav-h">{e(ui["find"])}</p><ul>{side}</ul>'
+            f'<a class="btn ghost" href="{_href("/contact-us", lang)}">{e(ui["ask"])} ↗</a></nav><div class="faq-main">'
             + "".join(blocks) + visa_note
             + f'<div class="cta"><p>{e(ui["still"])}</p><a class="btn" href="{_href("/contact-us", lang)}">'
             + ("ส่งข้อความ" if lang == "th" else "Send a message")
-            + f'</a> <a class="btn ghost" href="{ui["bookHref"]}">{e(ui["book"])}</a></div></section>')
+            + f'</a> <a class="btn ghost" href="{ui["bookHref"]}">{e(ui["book"])}</a></div></div></div>')
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _text(ans)}}
         for _, _, _, _, items in ts for q, ans in items]}

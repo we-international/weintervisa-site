@@ -5,6 +5,7 @@ approves them (see GetWec KB questions). Visa questions always go to a registere
 Each entry: path (no leading slash) → (title, description, body HTML).
 """
 from group_pages import icon
+from home_page import img as _img
 
 
 CONSENT = """<div class="field check">
@@ -117,12 +118,18 @@ apply_form = f"""<form class="lead" data-lead-form="application" novalidate>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>"""
 
-apply_body = f"""<section class="wrap narrow">
+# Wix layout (3 Dec 2026, review/compare-47041129581 text/charter-application.css): hero = words + two buttons left,
+# classroom photo right; the form follows in a white card.
+apply_body = f"""<section class="hero home-hero"><div class="wrap hero-grid"><div>
+<p class="kicker">Study application</p>
 <h1>Study application</h1>
 <p class="lead">Tell us what you want to study. Our team checks course options and entry needs with you, then helps with the school application.</p>
 <ol class="steps"><li>Send this form</li><li>We contact you to talk about courses</li><li>You choose a course and we help you apply to the school</li></ol>
+<p class="actions"><a class="btn" href="#apply-form">Start application ↓</a> <a class="btn ghost" href="mailto:info@weintervisa.com">Email us ↗</a></p>
+</div><div class="hero-side">{_img({"file": "187087_ffb6404b938c4f989352725f9192b4fa-mv2.webp", "alt": "International students studying together in a classroom (illustrative image)"}, "hero-img", lazy=False, w=1536, h=1024)}</div></div></section>
+<section class="wrap narrow">
 {VISA_NOTE}
-{apply_form}
+<div class="apply-anchor" id="apply-form">{apply_form}</div>
 </section>"""
 
 PAGES = {

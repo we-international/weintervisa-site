@@ -20,6 +20,7 @@ import thai_content
 import thai_more
 import group_pages
 from group_pages import icon
+from home_page import img as _img
 import whv_page
 import already_page
 import compare_page
@@ -167,12 +168,18 @@ apply_form = f"""<form class="lead" data-lead-form="application" novalidate>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form>"""
 
-apply_body = f"""<section class="wrap narrow">
+# Wix layout (3 Dec 2026, review/compare-47041129581 text/charter-application.css): hero = words + two buttons left,
+# classroom photo right; the form follows in a white card.
+apply_body = f"""<section class="hero home-hero"><div class="wrap hero-grid"><div>
+<p class="kicker">Study application</p>
 <h1>สมัครเรียน</h1>
 <p class="lead">บอกเราว่าอยากเรียนอะไร ทีมงานจะเช็กตัวเลือกคอร์สและเงื่อนไขการรับเข้าเรียนกับคุณ แล้วช่วยสมัครกับสถาบัน</p>
 <ol class="steps"><li>ส่งฟอร์มนี้</li><li>เราติดต่อกลับเพื่อคุยเรื่องคอร์ส</li><li>คุณเลือกคอร์ส แล้วเราช่วยสมัครกับสถาบัน</li></ol>
+<p class="actions"><a class="btn" href="#apply-form">เริ่มกรอกใบสมัคร ↓</a> <a class="btn ghost" href="mailto:info@weintervisa.com">อีเมลหาเรา ↗</a></p>
+</div><div class="hero-side">{_img({"file": "187087_ffb6404b938c4f989352725f9192b4fa-mv2.webp", "alt": "นักเรียนต่างชาติเรียนด้วยกันในห้องเรียน (ภาพประกอบ)"}, "hero-img", lazy=False, w=1536, h=1024)}</div></div></section>
+<section class="wrap narrow">
 {VISA_NOTE_TH}
-{apply_form}
+<div class="apply-anchor" id="apply-form">{apply_form}</div>
 </section>"""
 
 # Thai path (no leading slash, file name) → (title, description, body)

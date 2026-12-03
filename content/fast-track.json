@@ -3,6 +3,7 @@
   "_edits": "21 Nov 2026: reply-time wording left out (site rule: no reply-time promises on pages); the 3-question JS course finder is a one-question picker that jumps to the matching course (no script); tracking parameters dropped; images show once copied into assets/img.",
   "kicker": "Working Holiday visa 417 / 462",
   "h1": "Turn your Working Holiday into a new skill.",
+  "h1Red": "a new skill.",
   "lead": "Study a practical Certificate III while you travel. We help you pick a course that fits your visa dates, and sort homestay and health cover too.",
   "points": [["cap", "A Certificate III in care, health or childcare, recognised across Australia"], ["work", "Real work placement built into the course"], ["home", "Homestay and health cover sorted in one place"]],
   "heroImage": {"wix": "https://static.wixstatic.com/media/187087_5766fac30a8149dbab2b9742233e3198~mv2.png", "file": "187087_5766fac30a8149dbab2b9742233e3198-mv2.webp", "alt": "Maya the quokka and Kenji the koala, our guide characters, waving at Circular Quay in Sydney"},
