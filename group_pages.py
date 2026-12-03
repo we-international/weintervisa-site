@@ -422,3 +422,20 @@ def services_wix(body, card_kicker, card_title):
 <p class="svc-t">{card_title}</p></div></div></section>""", 1)
     tiles = iter(SERVICE_TILES)
     return _re.sub(r'<li class="path">', lambda m: f'<li class="path svc"><span class="svc-tile">{icon(next(tiles, "link"))}</span>', body)
+
+
+def migration_wix(kicker, h1, lead, btn, btn_href, panel_k, panel_t, cards, rest):
+    """Wix /migration-support (3 Dec 2026, review/compare-47009946975 text/migration-support.css): pale hero with the
+    text left + navy "The right support" panel right, then three cards with a pale icon tile; the agent list follows.
+    cards = [(icon name, title, body html)]."""
+    tiles = "".join(f'<li class="path svc"><span class="svc-tile">{icon(i)}</span><h2 class="card-h">{t}</h2><p>{b}</p></li>'
+                    for i, t, b in cards)
+    return f"""<section class="hero home-hero"><div class="wrap hero-grid"><div>
+<p class="kicker">{kicker}</p>
+<h1>{h1}</h1>
+<p class="lead">{lead}</p>
+<p class="actions"><a class="btn" href="{btn_href}">{btn} ↗</a></p>
+</div><div class="svc-card mig-card">{icon("shield", "ico svc-ico")}<p class="svc-k">{panel_k}</p>
+<p class="svc-t">{panel_t}</p></div></div></section>
+<section class="wrap"><ul class="paths">{tiles}</ul></section>
+<section class="wrap narrow">{rest}</section>"""

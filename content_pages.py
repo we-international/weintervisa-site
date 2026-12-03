@@ -153,17 +153,20 @@ def partner_cards(partners, labels=LABELS_EN):
 
 MIGRATION_PARTNERS = json.loads((ROOT / "content/migration-partners.json").read_text()).get("partners", [])
 
-migration_body = f"""<section class="wrap narrow"><h1>Migration support</h1>
-<p class="lead">Study help and visa advice are different jobs. We help with study. For visa questions, choose a registered migration agent.</p>
-{sections([("What we do", "Course questions, booking times to talk and handling study documents for your school application."),
-           ("Visa advice", "Visa eligibility, visa strategy and visa applications must be handled by a registered migration agent or lawyer. Our AI assistant is not a migration agent.")])}
-<h2 id="agents">Registered migration agents</h2>
+migration_body = group_pages.migration_wix(
+    "Migration support", "Get the right person for migration questions.",
+    "Study help and visa advice are different jobs. We help with study. For visa questions, choose a registered migration agent.",
+    "Ask about a referral", "/contact-us", "The right support", "Education support. Professional referrals.",
+    [("book", "What we do", "Course questions, booking times to talk and handling study documents for your school application."),
+     ("shield", "Visa advice", "Visa eligibility, visa strategy and visa applications must be handled by a registered migration agent or lawyer. Our AI assistant is not a migration agent."),
+     ("checklist", "Registered migration agents", 'See the <a href="#agents">list of registered migration agents</a> below. We receive no commission from them.')],
+    f"""<h2 id="agents">Registered migration agents</h2>
 <p>We are not a migration agent. To give you more choices, we list registered migration agents who do migration work only.
 <strong>We don't receive any commission or benefit from listed agents.</strong> Each agent gave us these details and asked to be listed.
 We check every MARN on the official register before we list an agent, but please check it yourself too and talk to the agent directly. No visa outcome is guaranteed.</p>
 {partner_cards(MIGRATION_PARTNERS)}
 <p class="small">Are you a registered migration agent who only does migration work? <a href="{PARTNER_FORM}" target="_blank" rel="noopener">List your practice for free</a>.</p>
-{VISA_NOTE}{cta("Not sure who to ask? Send us a message and we point you to a registered migration agent.")}</section>"""
+{VISA_NOTE}{cta("Not sure who to ask? Send us a message and we point you to a registered migration agent.")}""")
 
 import about_page  # noqa: E402 — about + referral partners rebuilt from the live Wix pages (22 Nov 2026)
 partners_body = about_page.partners()
