@@ -12,6 +12,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 e = html.escape
+
+
+def lead(text):
+    """Escape text and turn **words** into <b>words</b> (Wix hero points open with a bold phrase)."""
+    parts = e(text).split("**")
+    return "".join(f"<b>{x}</b>" if i % 2 else x for i, x in enumerate(parts))
 HOME = json.loads((ROOT / "content/home.json").read_text())
 AREAS = json.loads((ROOT / "content/study-areas.json").read_text())
 
@@ -100,7 +106,7 @@ def _render(posts, fmt_date, h=None, group_label=lambda g: g):
         groups.setdefault(a["group"], []).append(a)
     chips = "".join(f'<li><a href="{L["courses"]}#{e(group_anchor(g))}">{e(group_label(g))} <span>{len(items)}</span></a></li>'
                     for g, items in groups.items())
-    points = "".join(f"<li><span aria-hidden=\"true\">{i}</span>{e(t)}</li>" for i, t in h["heroPoints"])
+    points = "".join(f"<li><span aria-hidden=\"true\">{i}</span><span class=\"pt\">{lead(t)}</span></li>" for i, t in h["heroPoints"])
     trust = "".join(f"<li>{e(t)}</li>" for t in h["trust"])
     hero_img = img(h["heroImage"], "hero-img", lazy=False, w=1200, h=750)
     hs = h["homestay"]
@@ -133,7 +139,7 @@ def _render(posts, fmt_date, h=None, group_label=lambda g: g):
 <p class="lead">{e(h["intro"])}</p>
 <ul class="points">{points}</ul>
 <p class="actions"><a class="btn" href="#paths">{e(L["startBtn"])} →</a> <a class="btn ghost apply" href="{A["applyUrl"]}">{e(A["apply"])} →</a> <a class="btn ghost" href="{L["contact"]}">{e(L["talk"])}</a></p>
-</div><div class="hero-side">{hero_img}
+</div><div class="hero-side ep-side home-side">{hero_img}
 <p class="bubble"><strong>{e(L["mayaN"])}</strong> {e(h["guides"]["maya"])}</p>
 <p class="bubble alt"><strong>{e(L["kenjiN"])}</strong> {e(h["guides"]["kenji"])}</p>
 </div></div>
