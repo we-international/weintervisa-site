@@ -86,6 +86,8 @@ services = f"""<section class="hero home-hero"><div class="wrap">
 <li><strong>สมัครและเตรียมตัว</strong><span>เราช่วยเรื่องใบสมัครเข้าสถาบันและขั้นต่อไป</span></li></ol>
 {VISA_NOTE_TH}{cta("ขั้นต่อไปของคุณเริ่มจากการพูดคุย บอกเราว่าอยากเรียนอะไร")}
 </section>"""
+import group_pages as _gp  # noqa: E402 — Wix layout (3 Dec 2026)
+services = _gp.services_wix(services, "ความช่วยเหลือรอบการเรียน", "ชัดเจนขึ้น ไม่ต้องเดา")
 
 homestay = homestay_page.render(th_json("homestay"))  # full page, same layout as the English one (22 Nov 2026)
 

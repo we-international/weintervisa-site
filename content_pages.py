@@ -106,6 +106,9 @@ services_body = f"""<section class="hero home-hero"><div class="wrap">
 {VISA_NOTE}{cta("Your next step starts with a conversation. Tell us what you want to study.")}
 </section>"""
 
+import group_pages  # noqa: E402
+services_body = group_pages.services_wix(services_body, "Support around your study", "More clarity. Less guesswork.")
+
 import homestay_page  # noqa: E402 — rebuilt from the live Wix page (21 Nov 2026)
 homestay_body = homestay_page.render()
 
