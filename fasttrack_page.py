@@ -70,14 +70,18 @@ def render(d=None):
     guides = "".join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in d["guides"])
     v = d["video"]
     schools = __import__("whv_page").strip_html(th=bool(L["en"]))
+    # Wix shows the end of the title in red ("count."); content "h1Red" names that end (3 Dec 2026).
+    red = d.get("h1Red", "")
+    h1 = (f'{e(d["h1"][:-len(red)])}<span class="h1-red">{e(red)}</span>'
+          if red and d["h1"].endswith(red) else e(d["h1"]))
     return f"""<section class="hero home-hero"><div class="wrap hero-grid"><div>
 <p class="kicker">{e(d["kicker"])}</p>
-<h1>{e(d["h1"])}</h1>
+<h1>{h1}</h1>
 <p class="lead">{e(d["lead"])}</p>
 <ul class="points ft-points">{points}</ul>
 <p class="actions"><a class="btn" href="#finder">{e(L["find"])} →</a> <a class="btn ghost apply" href="{L["applyUrl"]}">{e(L["apply"])}</a></p>
 <p class="small"><a href="#video">{e(L["watch"])} →</a></p>
-</div><div class="hero-side">{img(d["heroImage"], "hero-img", lazy=False, w=1200, h=750)}
+</div><div class="hero-side ep-side">{img(d["heroImage"], "hero-img", lazy=False, w=1200, h=750)}
 <p class="bubble wide-only"><strong>{e(L["mayaN"])}</strong> {e(d["maya"])}</p>
 <p class="bubble alt wide-only"><strong>{e(L["kenjiN"])}</strong> {e(d["kenji"])}</p>
 </div></div></section>

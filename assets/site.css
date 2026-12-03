@@ -546,3 +546,24 @@ h2 { font-weight: 700; }
 .rp-steps strong { color: #fff; }
 .rp-steps span { color: #d6e4f2; font-size: 15px; }
 @media (max-width: 480px) { .rp-role { padding: 18px; border-radius: 16px; } }
+/* /frequently-asked-questions: captured Wix CSS (text/frequently-asked-questions.css) — side topic list, +/− questions */
+.faq-grid { display: grid; gap: 8px 48px; padding-top: 24px; padding-bottom: 24px; }
+.faq-nav-h { font-size: 21px; font-weight: 700; color: var(--brand); margin: 0 0 8px; }
+.faq-nav ul { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.faq-nav li a { display: inline-flex; gap: 8px; align-items: center; padding: 8px 0; color: #42566a; text-decoration: none; min-height: 44px; }
+.faq-nav li a:hover, .faq-nav li a:focus-visible { color: var(--brand); text-decoration: underline; }
+.faq-nav li span { background: #eaf3fb; color: var(--brand); border-radius: 999px; padding: 0 8px; font-size: 13px; }
+.faq-main .faq-topic:first-child { margin-top: 0; }
+.faq-main details.faq { padding: 1rem 0; }
+.faq-main details.faq summary { list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq-main details.faq summary::-webkit-details-marker { display: none; }
+.faq-main details.faq summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--brand); flex: 0 0 auto; }
+.faq-main details.faq[open] summary::after { content: "\2212"; }
+.faq-main details.faq p { color: #42566a; }
+@media (min-width: 900px) {
+  .faq-grid { grid-template-columns: 220px 1fr; }
+  .faq-nav { position: sticky; top: 16px; align-self: start; }
+  .faq-nav ul { display: block; }
+  .faq-nav ul::after { content: ""; display: block; width: 56px; height: 2px; background: #ED1C24; margin-top: 10px; }
+}
+.apply-anchor { scroll-margin-top: 90px; }
