@@ -402,3 +402,20 @@ TH_PAGES = {
     "th/families": (FAM_UI["th"]["title"], FAM_UI["th"]["desc"], families("th")),
 }
 PAIRS = {"/take-a-break": "/th/take-a-break", "/families": "/th/families"}
+
+
+# ---------- /student-services in the Wix layout (3 Dec 2026, review/compare-47009946975) ----------
+SERVICE_TILES = ["book", "checklist", "shield", "talk", "home", "care", "work", "hospital", "family", "cards"]
+
+
+def services_wix(body, card_kicker, card_title):
+    """Wix /student-services: hero text left + navy card right ("More clarity. Less guesswork." with a chat icon);
+    every service card starts with a small pale icon tile. Same words, layout only."""
+    import re as _re
+    body = body.replace('<section class="hero home-hero"><div class="wrap">',
+                        '<section class="hero home-hero"><div class="wrap hero-grid"><div>', 1)
+    body = body.replace('</p>\n</div></section>', f"""</p>
+</div><div class="svc-card" aria-hidden="true">{icon("chat", "ico svc-ico")}<p class="svc-k">{card_kicker}</p>
+<p class="svc-t">{card_title}</p></div></div></section>""", 1)
+    tiles = iter(SERVICE_TILES)
+    return _re.sub(r'<li class="path">', lambda m: f'<li class="path svc"><span class="svc-tile">{icon(next(tiles, "link"))}</span>', body)
