@@ -6,6 +6,7 @@ name: Wix drift (daily)
 on:
   schedule:
     - cron: "17 19 * * *"   # 06:17 Sydney (AEDT), before the first team run
+    - cron: "17 23 * * *"   # 10:17 Sydney: other teams post on Wix at 09:00 Sydney (22:00 UTC), so the same day's post shows by the 12:13 run
   workflow_dispatch:
 permissions:
   contents: read
