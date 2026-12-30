@@ -23,6 +23,12 @@ GENERAL = {
         ("Can I visit Australia first and switch to a student visa onshore?",
          "In general, not if your visitor visa application was lodged on or after 28 Nov 2026: it carries condition 8503 \"No Further Stay\". Plan to apply for a Student visa from outside Australia. This is general information, not visa advice; for your own case we refer you to a registered migration agent. "
          '<a href="/post/can-i-switch-from-a-visitor-visa-to-a-student-visa-in-australia">Read more (English and Thai)</a>'),
+        ("Is the PR points test changing?",
+         "Yes, for points-tested skilled visas. The Migration Amendment (Points Test Reform) Regulations 2026 were registered on 15 Dec 2026. "
+         "Applications made on or after 1 Jul 2027 use a new points table: the Australian study requirement is worth 5 points and there is no Professional Year item. "
+         "The score you need is the one stated in your invitation. Applications made before 1 Jul 2027 use the current table. "
+         "No course can promise PR. This is general information, not visa advice; for your own case we refer you to a registered migration agent. "
+         '<a href="https://www.legislation.gov.au/F2026L01742">Read the regulations</a> · <a href="/migration-support">Talk to a registered migration agent</a>'),
         ("Can I visit your office?", "We work online. Send us a message and we will arrange a time to talk."),
         ("Can I send my documents now?", "Please start with a short message. Send passports or other private documents only when we give you a secure way to do it."),
         ("Can I talk in my own language?", "Yes, with Mia, our AI assistant: she can chat in many languages. Our team speaks Thai and English, so a reply from a person will be in Thai or English."),
@@ -36,6 +42,12 @@ GENERAL = {
         ("มาเที่ยวออสเตรเลียก่อน แล้วเปลี่ยนเป็นวีซ่านักเรียนในประเทศได้ไหม",
          "โดยทั่วไปไม่ได้ ถ้ายื่นวีซ่าท่องเที่ยวตั้งแต่ 28 พ.ย. 2026 เพราะจะมีเงื่อนไข 8503 \"No Further Stay\" ควรวางแผนยื่นวีซ่านักเรียนจากนอกออสเตรเลีย ข้อมูลนี้เป็นข้อมูลทั่วไป ไม่ใช่คำแนะนำวีซ่า กรณีของคุณ เราจะแนะนำ registered migration agent ให้ "
          '<a href="/post/can-i-switch-from-a-visitor-visa-to-a-student-visa-in-australia">อ่านต่อ (ไทยและอังกฤษ)</a>'),
+        ("เกณฑ์คะแนน PR กำลังจะเปลี่ยนใช่ไหม",
+         "ใช่ สำหรับวีซ่าทักษะที่ใช้คะแนน กฎหมาย Migration Amendment (Points Test Reform) Regulations 2026 ลงทะเบียนเมื่อ 15 ธ.ค. 2026 "
+         "ใบสมัครที่ยื่นตั้งแต่ 1 ก.ค. 2027 ใช้ตารางคะแนนใหม่ ในตารางใหม่ การเรียนในออสเตรเลียตามเกณฑ์ (Australian study requirement) ได้ 5 คะแนน และไม่มีคะแนน Professional Year "
+         "คะแนนที่ต้องได้คือคะแนนที่ระบุในจดหมายเชิญ (invitation) ใบสมัครที่ยื่นก่อน 1 ก.ค. 2027 ใช้ตารางเดิม "
+         "ไม่มีคอร์สไหนสัญญาเรื่อง PR ได้ ข้อมูลนี้เป็นข้อมูลทั่วไป ไม่ใช่คำแนะนำวีซ่า กรณีของคุณ เราจะแนะนำ registered migration agent ให้ "
+         '<a href="https://www.legislation.gov.au/F2026L01742">อ่านตัวบทกฎหมาย</a> · <a href="/th/migration-support">คุยกับ registered migration agent</a>'),
         ("ไปที่ออฟฟิศได้ไหม", "เราทำงานออนไลน์ ส่งข้อความมา แล้วเราจะนัดเวลาคุยกัน"),
         ("ส่งเอกสารตอนนี้เลยได้ไหม", "เริ่มจากส่งข้อความสั้นๆ ก่อน ส่งพาสปอร์ตหรือเอกสารส่วนตัวเมื่อเราให้ช่องทางที่ปลอดภัยแล้วเท่านั้น"),
         ("คุยเป็นภาษาของฉันได้ไหม", "ได้ กับ Mia ผู้ช่วย AI ของเรา ซึ่งคุยได้หลายภาษา ทีมงานของเราพูดภาษาไทยและอังกฤษ คำตอบจากทีมงานจึงเป็นภาษาไทยหรืออังกฤษ"),
