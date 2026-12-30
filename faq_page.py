@@ -28,7 +28,7 @@ GENERAL = {
          "Applications made on or after 1 Jul 2027 use a new points table: the Australian study requirement is worth 5 points and there is no Professional Year item. "
          "The score you need is the one stated in your invitation. Applications made before 1 Jul 2027 use the current table. "
          "No course can promise PR. This is general information, not visa advice; for your own case we refer you to a registered migration agent. "
-         '<a href="https://www.legislation.gov.au/F2026L01742">Read the regulations</a> · <a href="/migration-support">Talk to a registered migration agent</a>'),
+         '<a href="https://www.legislation.gov.au/F2026L01742">Read the regulations</a> · <a href="/migration-support">Talk to a registered migration agent</a> · <a href="/contact-us">Contact us</a>'),
         ("Can I visit your office?", "We work online. Send us a message and we will arrange a time to talk."),
         ("Can I send my documents now?", "Please start with a short message. Send passports or other private documents only when we give you a secure way to do it."),
         ("Can I talk in my own language?", "Yes, with Mia, our AI assistant: she can chat in many languages. Our team speaks Thai and English, so a reply from a person will be in Thai or English."),
@@ -47,7 +47,7 @@ GENERAL = {
          "ใบสมัครที่ยื่นตั้งแต่ 1 ก.ค. 2027 ใช้ตารางคะแนนใหม่ ในตารางใหม่ การเรียนในออสเตรเลียตามเกณฑ์ (Australian study requirement) ได้ 5 คะแนน และไม่มีคะแนน Professional Year "
          "คะแนนที่ต้องได้คือคะแนนที่ระบุในจดหมายเชิญ (invitation) ใบสมัครที่ยื่นก่อน 1 ก.ค. 2027 ใช้ตารางเดิม "
          "ไม่มีคอร์สไหนสัญญาเรื่อง PR ได้ ข้อมูลนี้เป็นข้อมูลทั่วไป ไม่ใช่คำแนะนำวีซ่า กรณีของคุณ เราจะแนะนำ registered migration agent ให้ "
-         '<a href="https://www.legislation.gov.au/F2026L01742">อ่านตัวบทกฎหมาย</a> · <a href="/th/migration-support">คุยกับ registered migration agent</a>'),
+         '<a href="https://www.legislation.gov.au/F2026L01742">อ่านตัวบทกฎหมาย</a> · <a href="/th/migration-support">คุยกับ registered migration agent</a> · <a href="/th/contact-us">ติดต่อเรา</a>'),
         ("ไปที่ออฟฟิศได้ไหม", "เราทำงานออนไลน์ ส่งข้อความมา แล้วเราจะนัดเวลาคุยกัน"),
         ("ส่งเอกสารตอนนี้เลยได้ไหม", "เริ่มจากส่งข้อความสั้นๆ ก่อน ส่งพาสปอร์ตหรือเอกสารส่วนตัวเมื่อเราให้ช่องทางที่ปลอดภัยแล้วเท่านั้น"),
         ("คุยเป็นภาษาของฉันได้ไหม", "ได้ กับ Mia ผู้ช่วย AI ของเรา ซึ่งคุยได้หลายภาษา ทีมงานของเราพูดภาษาไทยและอังกฤษ คำตอบจากทีมงานจึงเป็นภาษาไทยหรืออังกฤษ"),
