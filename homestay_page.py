@@ -41,7 +41,7 @@ def render(d=None):
     ab = d["applyBox"]
     abl = "".join(f"<li>{e(x)}</li>" for x in ab["items"])
     p = d["prices"]
-    rows = "".join(f'<tr><th scope="row">{e(n)}</th><td data-col="2026">{e(x)}</td><td data-col="2027">{e(y)}</td></tr>' for n, x, y in p["rows"])
+    rows = "".join(f'<tr><th scope="row">{e(n)}</th><td data-col="2027">{e(y)}</td></tr>' for n, y in p["rows"])  # 31 Dec 2026: 2026 prices dropped at the year change
     # Readability (28 Nov 2026): each "good to know" card folds; the title is the summary.
     know = "".join(f'<li class="path"><details class="group-fold ft-fold"><summary><div><h3>{e(t)}</h3></div></summary><ul class="list">{"".join(f"<li>{e(x)}</li>" for x in items)}</ul></details></li>' for t, items in d["know"])
     faq = "".join(f'<details class="faq"><summary>{e(q)}</summary><p>{e(ans)}</p></details>' for q, ans in d["faq"])
@@ -84,7 +84,7 @@ def render(d=None):
 <h2>{e(L["pricesH"])}</h2>
 <p>{e(p["intro"])}</p>
 <div class="fees all compact"><table><caption>{e(L["caption"])}</caption>
-<thead><tr><th scope="col">{e(L["pkg"])}</th><th scope="col">2026</th><th scope="col">2027</th></tr></thead>
+<thead><tr><th scope="col">{e(L["pkg"])}</th><th scope="col">2027</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 <p class="small">{e(p["note"])}</p>
 <p class="small">{e(p["source"])}</p>
