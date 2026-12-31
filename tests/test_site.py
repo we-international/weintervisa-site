@@ -854,6 +854,24 @@ check('class="cover"' in _post and 'fetchpriority="high"' in _post and '.webp"' 
 check(re.search(r'<meta property="og:image" content="[^"]+\.jpe?g"', _post) is not None,
       "link previews keep the JPG (some chat apps do not read WebP)")
 
+# Year change (31 Dec 2026): a school price list for an earlier year says so, EN + TH; no expired intake shown.
+from datetime import date as _d
+_ak = next(x for x in _sc.ALL if x["slug"] == "alana-kaye-college")
+_via = next(x for x in _sc.ALL if x["slug"] == "via-education")
+check(_sc.start_year(_d(2026, 11, 30)) == 2026 and _sc.start_year(_d(2026, 12, 1)) == 2027 and _sc.start_year(_d(2027, 1, 1)) == 2027,
+      "school price year: from December a student starts next year")
+check("2026 prices." in _sc.price_year_note(_ak, today=_d(2027, 1, 1)) and "2027 start" in _sc.price_year_note(_ak, today=_d(2027, 1, 1))
+      and "ราคาปี 2026" in _sc.price_year_note(_ak, th=True, today=_d(2027, 1, 1))
+      and _sc.price_year_note(_ak, today=_d(2026, 11, 1)) == "" and _sc.price_year_note(_via, today=_d(2027, 6, 1)) == "",
+      "school price year note: shown for an older list only (EN + TH), never for a list of the start year")
+for _x in _sc.SCHOOLS:
+    _old = _x["courses"] and int(_x["source"]["year"]) < _sc.start_year()
+    for _f in (SITE / f"schools/{_x['slug']}.html", SITE / f"th/schools/{_x['slug']}.html"):
+        check(("data-price-year=" in _f.read_text()) == bool(_old), f"{_f.relative_to(SITE)}: price-year note matches the list's year")
+_fe = (SITE / "schools/frontier-education.html").read_text() + (SITE / "th/schools/frontier-education.html").read_text()
+check("intake open" not in _fe and "เปิดรับรอบพฤศจิกายน 2026" not in _fe and "next start date" in _fe,
+      "/schools/frontier-education (EN + TH): no expired November 2026 intake shown as open")
+
 print("\n".join(notes + fails))
 print(f"\n{len(notes) - 1} passed, {len(fails)} failed")
 sys.exit(1 if fails else 0)

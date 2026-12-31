@@ -164,7 +164,7 @@ SUMMARY_TH = {  # Thai summary per school (same meaning as the English summary f
 }
 INTAKES_TH = {
     "alana-kaye-college": "วันจันทร์ที่ 3 ของทุกเดือน",
-    "frontier-education": "เปิดรับรอบพฤศจิกายน 2026 (สถาบันแจ้งเมื่อ 17 พ.ย. 2026)",
+    "frontier-education": "ถามเราเรื่องวันเริ่มเรียนรอบถัดไป (รอบพฤศจิกายน 2026 ผ่านไปแล้ว สถาบันยังไม่ส่งวันปี 2027)",
     "via-education": "ปี 2027: 25 ม.ค. · 22 ก.พ. · 19 เม.ย. · 17 พ.ค. · 12 ก.ค. · 9 ส.ค. · 4 ต.ค. · 1 พ.ย.",
 }
 FEE_NOTE_TH = {
@@ -220,7 +220,7 @@ def detail(s):
     return f"""<section class="wrap narrow"><p class="small"><a href="/th/schools">สถาบันทั้งหมด</a></p>
 <h1 lang="en">{e(s["name"])}</h1><p class="lead">{e(school_th(s, SUMMARY_TH, "summary"))}</p>
 <div class="agent">{facts(s)}</div>
-<h2>คอร์สและค่าเรียน</h2>{fee_table(s)}<p>{e(school_th(s, FEE_NOTE_TH, "fee note"))}</p>
+<h2>คอร์สและค่าเรียน</h2>{fee_table(s)}<p>{e(school_th(s, FEE_NOTE_TH, "fee note"))}</p>{schools.price_year_note(s, th=True)}
 <p class="small">ที่มา: <span lang="en">{e(src["file"])}</span> สถาบันส่งให้เรา ({e(src["received"])})
 เว็บไซต์สถาบัน: <a href="{e(s["website"])}" target="_blank" rel="noopener">{e(s["website"].split("//")[1])}</a></p>
 {SCHOOL_NOTE_TH}<div class="cta"><p>อยากเรียนที่ <span lang="en">{e(s["name"])}</span>? บอกเราว่าอยากเรียนคอร์สไหน วิทยาเขตไหน และอยากเริ่มเมื่อไหร่</p>

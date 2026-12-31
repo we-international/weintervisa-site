@@ -38,6 +38,28 @@ def compare_link(c, pre="", label="Compare schools →", s=None):
     return f'<a class="cmp-link" href="{pre}/courses/{slug}">{label}</a>' if slug else ""
 
 
+def start_year(today=None):
+    """The year a student asking today would start in: this year, or next year once it is December (Sydney)."""
+    if today is None:
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo("Australia/Sydney")).date()
+    return today.year + (1 if today.month == 12 else 0)
+
+
+def price_year_note(s, th=False, today=None):
+    """Year change (31 Dec 2026): a school's price list for an earlier year stays up (it is what the school sent),
+    but says plainly that it is that year's list and that fees for the next start can differ. No guessed new prices."""
+    y, nxt = int(s["source"]["year"]), start_year(today)
+    if not s["courses"] or y >= nxt:
+        return ""
+    if th:
+        return (f'<p class="note-box" data-price-year="{y}"><strong>ราคาปี {y}</strong> นี่คือรายการค่าเรียนปี {y} ที่สถาบันส่งให้เรา '
+                f'ค่าเรียนสำหรับเริ่มเรียนปี {nxt} อาจไม่เท่านี้ ถามเราก่อนสมัคร สถาบันยืนยันค่าเรียนจริงใน offer letter</p>')
+    return (f'<p class="note-box" data-price-year="{y}"><strong>{y} prices.</strong> This is the {y} price list the school sent us. '
+            f'Fees for a {nxt} start can be different. Ask us before you apply; the school confirms your fee in the offer letter.</p>')
+
+
 def money(n):
     return f"A${n:,}"
 
@@ -74,7 +96,7 @@ def detail(s):
     return f"""<section class="wrap narrow"><p class="small"><a href="/schools">All schools</a></p>
 <h1>{e(s["name"])}</h1><p class="lead">{e(s["summary"])}</p>
 <div class="agent">{facts(s)}</div>
-<h2>Courses and fees</h2>{fee_table(s)}<p>{e(s["fee_note"])}</p>
+<h2>Courses and fees</h2>{fee_table(s)}<p>{e(s["fee_note"])}</p>{price_year_note(s)}
 <p class="small">Source: {e(src["file"])}, sent to us by the school ({e(src["received"])}).
 School website: <a href="{e(s["website"])}" target="_blank" rel="noopener">{e(s["website"].split("//")[1])}</a></p>
 {NOTE}<div class="cta"><p>Want to study at {e(s["name"])}? Tell us the course, campus and when you want to start.</p>
