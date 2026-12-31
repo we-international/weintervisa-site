@@ -193,7 +193,7 @@ CONTENT_PAGES = {
     "student-services": ("Student services | We International",
         "Help with choosing a course, applying to a school and getting ready to study in Australia.", services_body),
     "homestay": ("Homestay in Australia with AHN | We International",
-        "Start with a homestay: a screened host family near your school, meals, bills and 24/7 support with our partner AHN. Steps, 2026/2027 prices and FAQs.", homestay_body),
+        "Start with a homestay: a screened host family near your school, meals, bills and 24/7 support with our partner AHN. Steps, 2027 prices and FAQs.", homestay_body),
     "oshc": ("Overseas Student Health Cover (OSHC) | We International",
         "Compare Allianz, Bupa, Medibank and AHM student health cover (OSHC) and buy directly on our partner's website. What OSHC is and what to check before you buy.", oshc_body),
     "migration-support": ("Migration support | We International",
