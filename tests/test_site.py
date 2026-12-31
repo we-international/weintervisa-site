@@ -239,6 +239,7 @@ ms = (SITE / "migration-support.html").read_text()
 check("We don&#x27;t receive any commission or benefit from listed agents" in ms or "We don't receive any commission or benefit from listed agents" in ms, "/migration-support says we receive no commission or benefit")
 check("We are not a migration agent" in ms and "official register" in ms, "/migration-support says we are not a migration agent + check the MARN")
 check(_cp.PARTNER_FORM in ms, "/migration-support links the GetWec Migration Partner form")
+check('id="prospects"' in ms and "no reasonable prospect" in ms and "16 December 2026" in ms and "guarantee" not in ms.split('id="prospects"')[1].split("</p>")[0], "/migration-support: agent looks at chances first (Code of Conduct s19, F2026L01744), no promise")
 sample = [{"name": "Harbour <b>Visa</b> (sample)", "marn": "1234567", "url": "https://harbour.example/migration", "email": "a@harbour.example",
            "phone": "+61 2 0000 0000", "city": "Sydney", "online_au": True, "languages": ["English", "Thai"], "markets": "Thailand",
            "visa_types": ["Student (500)"], "intro": "<script>x</script>"},
@@ -312,6 +313,7 @@ check('href="/th/courses"' in navth and 'href="/th/english-practice"' in navth a
       and 'href="/th/blog"' in (SITE / "th/index.html").read_text().split("<footer")[1], "Thai nav links Thai pages; Thai footer links the Thai blog")
 tm = (SITE / "th/migration-support.html").read_text()
 check("ไม่ได้รับค่าคอมมิชชันหรือผลประโยชน์ใดๆ" in tm and _cp.PARTNER_FORM in tm and "ทะเบียนทางการ" in tm, "/th/migration-support: no commission, MARN check, partner form link")
+check('id="prospects"' in tm and "ไม่มีโอกาสผ่านตามสมควร" in tm and "16 ธันวาคม 2026" in tm, "/th/migration-support: agent looks at chances first (s19)")
 check("ภาษาไทยหรืออังกฤษ" in (SITE / "th/frequently-asked-questions.html").read_text() and '"FAQPage"' in (SITE / "th/frequently-asked-questions.html").read_text(), "/th/ FAQ: team replies in Thai or English + FAQPage data")
 check("Thai and English" in (SITE / "student-services.html").read_text(), "/student-services says our team speaks Thai and English")
 check(all('href="/th' + p_ + '"' in (SITE / "th/index.html").read_text() or p_.startswith(("/schools", "/working-holiday/", "/already-in-australia", "/courses/")) or p_ in ("/about-we-international", "/homestay", "/oshc", "/migration-support", "/frequently-asked-questions", "/referral-partners")

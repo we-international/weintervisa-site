@@ -164,6 +164,8 @@ migration_body = group_pages.migration_wix(
 <p>We are not a migration agent. To give you more choices, we list registered migration agents who do migration work only.
 <strong>We don't receive any commission or benefit from listed agents.</strong> Each agent gave us these details and asked to be listed.
 We check every MARN on the official register before we list an agent, but please check it yourself too and talk to the agent directly. No visa outcome is guaranteed.</p>
+<p id="prospects"><strong>The agent looks at your chances first.</strong> Since 16 December 2026, a registered migration agent must not prepare or lodge a visa or review application that they know, or ought to know, has no reasonable prospect of success. So the agent may tell you not to apply, and talk with you about other options.
+Before you meet, have ready: your passport, your current visa and its end date, your CoE, your English test result, your money evidence, and any refusal or letter from the Department.</p>
 {partner_cards(MIGRATION_PARTNERS)}
 <p class="small">Are you a registered migration agent who only does migration work? <a href="{PARTNER_FORM}" target="_blank" rel="noopener">List your practice for free</a>.</p>
 {VISA_NOTE}{cta("Not sure who to ask? Send us a message and we point you to a registered migration agent.")}""")
