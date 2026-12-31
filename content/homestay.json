@@ -31,8 +31,8 @@
   "applyBox": {"body": "The button opens AHN's guest application through our partner link. You fill in your details and send your request, then AHN's team matches you with a host family that suits you. Matching takes a little time, so apply 2–4 weeks before you arrive.",
     "items": ["AHN knows you applied through us, so we can follow up with AHN for you", "You pay AHN directly — no money goes to a private person", "No need to sign up separately on AHN's own website — use the button here so we can look after you"],
     "tip": "In \"Education Provider\", type your school name and campus exactly (e.g. \"School name – Sydney CBD campus\"). AHN uses it to choose a host near you."},
-  "prices": {"intro": "Weekly price per person, in AUD, private room / shared room. One-off matching fee: $350 (2026) or $370 (2027).",
-    "rows": [["Complete — 3 meals, 7 days", "$445 / $415", "$460 / $430"], ["Traditional — 2 meals weekdays, 3 weekends", "$410 / $380", "$425 / $395"], ["Dinner Only", "$380 / $350", "$395 / $365"], ["No Meals", "$340 / $310", "$355 / $325"], ["VIP add-on (private bathroom, if available)", "+$60", "+$70"], ["Airport pickup (one-off)", "$195", "$200"]],
+  "prices": {"intro": "Weekly price per person, in AUD, private room / shared room. One-off matching fee for 2027: $370.",
+    "rows": [["Complete — 3 meals, 7 days", "$460 / $430"], ["Traditional — 2 meals weekdays, 3 weekends", "$425 / $395"], ["Dinner Only", "$395 / $365"], ["No Meals", "$355 / $325"], ["VIP add-on (private bathroom, if available)", "+$70"], ["Airport pickup (one-off)", "$200"]],
     "note": "Prices are as shown on AHN's website on 26 October 2026 and can change. They differ by city, age (under 18s pay more) and year. Your exact price is confirmed in AHN's quote after you apply. 2027 weekly ranges for other cities: Melbourne $355–$460, Brisbane $330–$430, Perth $330–$430, Adelaide $325–$415, Gold Coast $385–$440, Canberra $330–$425, Hobart $315–$415.",
     "source": "Source: AHN's published prices (homestaynetwork.org), checked 26 October 2026."},
   "know": [
@@ -42,7 +42,7 @@
   ],
   "faq": [
     ["What does the weekly fee include?", "Your room, meal plan, utilities, internet, laundry, insurance, emergency support and administration. There is no bond and no lock-in contract."],
-    ["Is there a one-off fee?", "Yes, a matching fee: $350 in 2026 or $370 in 2027 (Sydney example, as published by AHN). Airport pickup is optional and charged once."],
+    ["Is there a one-off fee?", "Yes, a matching fee: $370 in 2027 (Sydney example, as published by AHN). Airport pickup is optional and charged once."],
     ["Can I get a refund?", "Refunds follow AHN's own terms. Please read them on AHN's website before you pay, or ask us and we'll check with AHN for you."],
     ["Will I have my own room?", "You can choose a private room or a shared room (shared costs less). A private bathroom (VIP) is an add-on if available."],
     ["How far will I live from school?", "AHN looks for a host up to 1 hour from your school by public transport. Apply early and type your campus exactly to get closer options."],
