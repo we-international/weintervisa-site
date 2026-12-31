@@ -185,6 +185,10 @@ check(words_hs >= 1157, f"/homestay is as full as the live Wix page ({words_hs} 
 check("checked 26 October 2026" in hs and "can change" in hs, "/homestay: AHN prices are dated, sourced and say they can change")
 check(hs.count('href="https://au.homestaynetwork.org/guests/signup?affiliate=WeInternationalEducationAndVisa"') >= 3 and 'rel="noopener"' in hs, "/homestay: apply buttons use our AHN partner link, new tab")
 check("Don&#x27;t pay a stranger" in hs or "Don't pay a stranger" in hs, "/homestay warns about accommodation scams")
+# 31 Dec 2026: the page shows only 2027 prices, so its search/link-preview text must not promise 2026 prices (EN + TH)
+_hs_heads = [((SITE / f).read_text().split("</head>")[0]) for f in ("homestay.html", "th/homestay.html")]
+check(all("2026" not in re.sub(r'"(datePublished|dateModified)":"[^"]*"', "", h_) for h_ in _hs_heads) and all("2027" in h_ for h_ in _hs_heads),
+      "/homestay (EN + TH): description and link preview name 2027 prices only, no 2026")
 # 10f. Pages rebuilt from the live Wix pages on 22 Nov 2026: main text at least as full as live, links kept
 def _main_words(rel):
     s_ = (SITE / f"{rel}.html").read_text()
